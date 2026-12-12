@@ -81,7 +81,7 @@ pnpm package
 
 涉及导出或版式的修改，另在临时公共副本做真实转换验收。使用公开教师示例的中英文正文各导出一次 DOCX 和 PDF，核对单页样例的日期、底部边界、行距和文本完整性。再在临时正文中使用较长机构名并增加带虚构标记的条目，形成跨页样例，逐页检查日期换行、标题与正文是否分离、内容裁切及重复或缺失。记录转换器版本、字体、页数、文本提取核对和实际图像检查结果。缺少转换器时记录未运行；PDF 单元测试使用模拟转换器，实际排版需单独验收。
 
-以输入 `1.1.0` 后生成的通用运行包为例，产物是 `local/dist/releases/1.1.0/career-resume-skill-1.1.0.zip` 与同目录 `SHA256SUMS`、`PACKAGE-INFO.json`。ZIP 顶层为 `career-resume-skill/`，不携带 `VERSION` 文件。包内保留日常运行脚本、规则、模板、最小虚构演示和六份操作指南；空档案在使用时从 starter 创建；不含 `.gitignore`、`AGENTS.md`、`.github/`、`tests/`、维护脚本、维护文档和 Node / VitePress 构建配置。`examples/professions/` 与 `tools/build_site.py` 只服务于源码仓库和文档站，不进入运行包，以保留 SkillHub 的文件数预算。根 README 使用精简运行说明。
+以输入 `1.1.0` 后生成的通用运行包为例，产物是 `local/dist/releases/1.1.0/career-resume-skill-1.1.0.zip` 与同目录 `SHA256SUMS`、`PACKAGE-INFO.json`。ZIP 顶层为 `career-resume-skill/`，不携带 `VERSION` 文件。包内保留日常运行脚本、规则、模板、最小虚构演示和七份操作指南；空档案在使用时从 starter 创建；不含 `.gitignore`、`AGENTS.md`、`.github/`、`tests/`、维护脚本、维护文档和 Node / VitePress 构建配置。`examples/professions/` 与 `tools/build_site.py` 只服务于源码仓库和文档站，不进入运行包，以保留 SkillHub 的文件数预算。根 README 使用精简运行说明。
 
 运行包将源码 `LICENSE` 原文导出为 `LICENSE.md`，将 `assets/starter/gitignore.template` 原文导出为 `assets/starter/gitignore.txt`；不再携带无扩展名许可或 `.template` 文件。只有使用者运行 `career.py init` 或创建私人工作副本时才生成 `.gitignore`，不覆盖已有规则。运行包里的 `career.py doctor` / `career.py validate` 按运行资源清单检查，不再要求源码维护文件。
 
@@ -93,11 +93,11 @@ pnpm package
 
 | 用途 | 生成方式 | 是否用于 SkillHub 上传 |
 |---|---|---|
-| 完整公共源码 | `career.py package --public-dir /新目录` | 否；含测试、构建环境和五职业教学源，可能超过 200 文件 |
+| 完整公共源码 | `career.py package --public-dir /新目录` | 否；含测试、构建环境和多职业教学源，可能超过 200 文件 |
 | 日常运行 Skill | `career.py package` 或 `release.py` | 控制在 200 文件 / 10 MiB 内；通用包不一定有市场元数据 |
 | SkillHub 运行 Skill | `release.py --skillhub` | 是；只在包内补齐市场元数据 |
 
-功能工具、职业规则、空模板、工作台和日常教程保留；测试、CI、文档站构建环境、五职业整套教学源和生成网页留在源码仓库与在线文档。不要通过删除脚本依赖或个人证据来凑文件数，也不要上传整个工作副本。
+功能工具、职业规则、空模板、工作台和日常教程保留；测试、CI、文档站构建环境、多职业整套教学源和生成网页留在源码仓库与在线文档。不要通过删除脚本依赖或个人证据来凑文件数，也不要上传整个工作副本。
 
 打包器在生成前、内容转换后及 ZIP 写完后检查预算。最后一层直接统计实际 ZIP 中的文件条目，目录不计入文件数；超过 200 文件或 10 MiB 会在发布产物前报错。命令输出实际文件数、总大小和剩余额度。
 
@@ -159,4 +159,4 @@ git push origin v1.0.1
 
 托管仓库或 Release 公开后，再以实际地址验证远程安装。新增客户端优先通过生态安装器、通用目录、ZIP 或短入口接入；仅在路径与平台契约经过核对后增加快捷方式。测试记录应区分“可安装”“可发现”“可运行”和附件/文档能力，不把客户端名称加入快捷列表当成实测通过。
 
-运行包不重复携带 `local/` 空档案；首次运行 `career.py init` 或工作台时从 `assets/starter/` 创建。已有资料照常保留，部分缺失的资料仍由校验发现。可选教程链接指向文档站，操作必需的六份指南继续离线可用。
+运行包不重复携带 `local/` 空档案；首次运行 `career.py init` 或工作台时从 `assets/starter/` 创建。已有资料照常保留，部分缺失的资料仍由校验发现。可选教程链接指向文档站，操作必需的七份指南继续离线可用。

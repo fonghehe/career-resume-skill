@@ -2,9 +2,19 @@
 
 更新有两处：客户端安装的 Skill，以及你日常维护履历的完整工作副本。只更新客户端入口，不会更新另一目录中的规则和脚本。先确认实际入口与资料目录，再选择下面的方式。
 
-新版初始化不再预建服务端能力表、技术难点候选、独立排除表和重复的简历写作规则。通用事实、能力边界、更正与排除记在 `local/references/facts.md`，待核实事项记在 `questions-to-confirm.md`，写作规则以公共流程为准。旧工作区已有的记录和个人偏好继续保留，不自动搬运或删除。
+## 可以直接请 Agent 处理
 
-新版目录将运行实现收拢到 `scripts/career_resume/`，源码维护工具放入 `tools/`，虚构示例独立到 `examples/`。日常只调用 `scripts/career.py` 子命令，例如旧 `scripts/init_profile.py` 改用 `scripts/career.py init`，旧 `scripts/export_resume.py` 改用 `scripts/career.py export`。已有 `local/` 的路径和资料格式保持原样。
+更新工具与搬运个人资料是两件事：技能列表出现新版，不代表另一个文件夹里的履历和工具也已更新。先明确旧目录与新目录，再操作。
+
+```text
+请帮我更新 career-resume-skill，同时保留我的完整履历。
+旧资料目录是【实际路径】，新版完整目录是【实际路径】。
+先保存未完成内容并完整备份旧 local/，目标已有资料也要先保留。
+核对后迁移资料、补齐缺少文件并检查，保留旧目录，不自动删除。
+打开新版工作台，告诉我实际使用的新目录和备份位置。
+```
+
+更新后自己核对：姓名和经历是否正确、原来的简历能否找到、来源和附件是否保留。下面的步骤供 Agent 或手动操作时参考；不确定某条命令的目标时先不要执行。
 
 ## 更新前确认
 
@@ -71,3 +81,9 @@ python3 /实际路径/新版完整副本/scripts/career.py install --output /实
 先 `git status --short` 检查公共代码是否有本地修改。工作树干净、已备份 `local/` 且远端正确时，可在该源码副本 `git pull --ff-only`，再初始化补缺项、自检、重建文字履历并校验。有改动或无法快进时先保留工作，不使用 reset / clean；可以采用上面的新目录更新方式。
 
 旧名 `resume-skill` 的资料可以保留原目录名；新版技能名称使用 `career-resume-skill`。切换成功以实际新入口、脚本和文件核验为准，不以安装命令没有报错或技能列表名称相同为准。
+
+## 旧版工具结构变化（维护参考）
+
+新版初始化不再预建服务端能力表、技术难点候选、独立排除表和重复的简历写作规则。通用事实、能力边界、更正与排除记在 `local/references/facts.md`，待核实事项记在 `questions-to-confirm.md`，写作规则以公共流程为准。旧工作区已有的记录和个人偏好继续保留，不自动搬运或删除。
+
+新版目录将运行实现收拢到 `scripts/career_resume/`，源码维护工具放入 `tools/`，虚构示例独立到 `examples/`。日常只调用 `scripts/career.py` 子命令，例如旧 `scripts/init_profile.py` 改用 `scripts/career.py init`，旧 `scripts/export_resume.py` 改用 `scripts/career.py export`。已有 `local/` 的路径和资料格式保持原样。

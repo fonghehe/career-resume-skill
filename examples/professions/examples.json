@@ -734,6 +734,378 @@
         "report": "engineer/match-report.md"
       },
       "synthetic": true
+    },
+    {
+      "slug": "community",
+      "name": "俞听澜",
+      "profession": "社区运营专员",
+      "theme": "peach",
+      "email": "community.demo@example.com",
+      "eyebrow": "社区运营专员",
+      "hero": "服务协作",
+      "intro": "负责社区活动预约、志愿者排班和居民反馈整理。",
+      "summary": [
+        "负责社区活动预约、志愿者排班和居民反馈整理。"
+      ],
+      "skills": [
+        {
+          "label": "服务协作",
+          "text": "活动报名、志愿者交接、居民反馈"
+        }
+      ],
+      "education": {
+        "school": "示例新桥学院",
+        "degree": "本科 · 社会工作",
+        "period": "2017–2021"
+      },
+      "careerTitle": "职业经历",
+      "casesTitle": "社区服务案例",
+      "specialTitle": "服务协作",
+      "specialId": "practice",
+      "jobs": [
+        {
+          "organization": "示例拾光社区中心",
+          "role": "社区运营专员",
+          "period": "2022.07–2026.10",
+          "start": "2022-07-01",
+          "end": "2026-10-31",
+          "summary": "负责社区活动预约、志愿者排班和居民反馈整理。",
+          "bullets": []
+        }
+      ],
+      "cases": [
+        {
+          "name": "读书会候补名单",
+          "category": "活动预约",
+          "period": "日期未知",
+          "challenge": "活动取消后空位未及时通知候补者。",
+          "actions": [
+            "按报名顺序整理候补名单，并发送到场确认提醒。"
+          ],
+          "result": "交付候补名单及通知模板，供后续活动使用。",
+          "tools": [
+            "报名表",
+            "通知模板"
+          ],
+          "start": "",
+          "end": ""
+        },
+        {
+          "name": "周末志愿服务交接",
+          "category": "志愿协作",
+          "period": "日期未知",
+          "challenge": "临时换班后，签到和物资交接容易缺项。",
+          "actions": [
+            "把签到、场地钥匙和物资核对写入交接单。"
+          ],
+          "result": "交付供各班次使用的交接单。",
+          "tools": [
+            "交接单",
+            "排班表"
+          ],
+          "start": "",
+          "end": ""
+        },
+        {
+          "name": "居民意见汇总",
+          "category": "服务反馈",
+          "period": "日期未知",
+          "challenge": "不同渠道收到的意见难以对照。",
+          "actions": [
+            "按设施、报名、通知归类居民意见，并去掉身份信息。"
+          ],
+          "result": "交付匿名意见汇总供例会讨论。",
+          "tools": [
+            "反馈分类",
+            "匿名汇总"
+          ],
+          "start": "",
+          "end": ""
+        }
+      ],
+      "special": [
+        {
+          "title": "活动报名",
+          "subtitle": "活动预约",
+          "summary": "活动取消后空位未及时通知候补者。按报名顺序整理候补名单，并发送到场确认提醒。"
+        },
+        {
+          "title": "志愿者交接",
+          "subtitle": "志愿协作",
+          "summary": "临时换班后，签到和物资交接容易缺项。把签到、场地钥匙和物资核对写入交接单。"
+        },
+        {
+          "title": "居民反馈",
+          "subtitle": "服务反馈",
+          "summary": "不同渠道收到的意见难以对照。按设施、报名、通知归类居民意见，并去掉身份信息。"
+        }
+      ],
+      "extraTitle": "记录范围",
+      "extras": [
+        "案例日期保留未知，成果以可追溯的交付物为依据。"
+      ],
+      "process": [
+        "确认需求",
+        "协调人员",
+        "记录反馈"
+      ],
+      "paths": {
+        "source": "community/source/",
+        "timelineData": "community/source/data/timeline.json",
+        "career": "community/source/output/career/career.md",
+        "facts": "community/source/references/facts.md",
+        "resume": "community/resume.zh-CN.md",
+        "report": "community/match-report.md"
+      },
+      "synthetic": true
+    },
+    {
+      "slug": "maintenance",
+      "name": "顾远禾",
+      "profession": "设备维护技术员",
+      "theme": "sea",
+      "email": "maintenance.demo@example.com",
+      "eyebrow": "设备维护技术员",
+      "hero": "现场记录",
+      "intro": "负责包装设备日常点检、维修工单记录和班组交接。",
+      "summary": [
+        "负责包装设备日常点检、维修工单记录和班组交接。"
+      ],
+      "skills": [
+        {
+          "label": "现场记录",
+          "text": "点检记录、工单归档、备件盘点"
+        }
+      ],
+      "education": {
+        "school": "示例启山职业技术学院",
+        "degree": "专科 · 机电一体化技术",
+        "period": "2017–2021"
+      },
+      "careerTitle": "职业经历",
+      "casesTitle": "现场维护案例",
+      "specialTitle": "现场记录",
+      "specialId": "practice",
+      "jobs": [
+        {
+          "organization": "示例启衡包装工厂",
+          "role": "设备维护技术员",
+          "period": "2021.09–2026.06",
+          "start": "2021-09-01",
+          "end": "2026-06-30",
+          "summary": "负责包装设备日常点检、维修工单记录和班组交接。",
+          "bullets": []
+        }
+      ],
+      "cases": [
+        {
+          "name": "封口机异常记录",
+          "category": "工单跟踪",
+          "period": "日期未知",
+          "challenge": "零散交接信息难以串联同一台设备的反复异常。",
+          "actions": [
+            "按设备编号和班次汇总封口机异常，并把重复现象关联到工单。"
+          ],
+          "result": "交付供班组复查的异常记录。",
+          "tools": [
+            "设备台账",
+            "维修工单"
+          ],
+          "start": "",
+          "end": ""
+        },
+        {
+          "name": "换班点检",
+          "category": "班组交接",
+          "period": "日期未知",
+          "challenge": "不同班次使用的点检记录字段不统一。",
+          "actions": [
+            "和班组核对点检项所在位置，补记异常时间和待检查工项。"
+          ],
+          "result": "交付更新后的班次点检表。",
+          "tools": [
+            "点检表",
+            "班次记录"
+          ],
+          "start": "",
+          "end": ""
+        },
+        {
+          "name": "常用备件核对",
+          "category": "库存记录",
+          "period": "日期未知",
+          "challenge": "台账和实物标签之间存在旧编号差异。",
+          "actions": [
+            "按设备型号核对备件标签，并记录待确认的编号差异。"
+          ],
+          "result": "交付待确认清单，供仓库和维修班组复核。",
+          "tools": [
+            "备件台账",
+            "工件标签"
+          ],
+          "start": "",
+          "end": ""
+        }
+      ],
+      "special": [
+        {
+          "title": "点检记录",
+          "subtitle": "工单跟踪",
+          "summary": "零散交接信息难以串联同一台设备的反复异常。按设备编号和班次汇总封口机异常，并把重复现象关联到工单。"
+        },
+        {
+          "title": "工单归档",
+          "subtitle": "班组交接",
+          "summary": "不同班次使用的点检记录字段不统一。和班组核对点检项所在位置，补记异常时间和待检查工项。"
+        },
+        {
+          "title": "备件盘点",
+          "subtitle": "库存记录",
+          "summary": "台账和实物标签之间存在旧编号差异。按设备型号核对备件标签，并记录待确认的编号差异。"
+        }
+      ],
+      "extraTitle": "记录范围",
+      "extras": [
+        "案例日期保留未知，成果以可追溯的交付物为依据。"
+      ],
+      "process": [
+        "核对现场",
+        "记录问题",
+        "交班复查"
+      ],
+      "paths": {
+        "source": "maintenance/source/",
+        "timelineData": "maintenance/source/data/timeline.json",
+        "career": "maintenance/source/output/career/career.md",
+        "facts": "maintenance/source/references/facts.md",
+        "resume": "maintenance/resume.zh-CN.md",
+        "report": "maintenance/match-report.md"
+      },
+      "synthetic": true
+    },
+    {
+      "slug": "translator",
+      "name": "温亦舟",
+      "profession": "自由译者",
+      "theme": "lavender",
+      "email": "translator.demo@example.com",
+      "eyebrow": "自由译者",
+      "hero": "译稿交付",
+      "intro": "按委托翻译展览资料、帮助中心内容和双语通讯，交付术语表与修订稿。",
+      "summary": [
+        "按委托翻译展览资料、帮助中心内容和双语通讯，交付术语表与修订稿。"
+      ],
+      "skills": [
+        {
+          "label": "译稿交付",
+          "text": "译名前置确认、术语核对、修订记录"
+        }
+      ],
+      "education": {
+        "school": "示例观澜学院",
+        "degree": "本科 · 翻译",
+        "period": "2017–2021"
+      },
+      "careerTitle": "职业经历",
+      "casesTitle": "精选译作",
+      "specialTitle": "译稿交付",
+      "specialId": "practice",
+      "jobs": [
+        {
+          "organization": "示例自由接单",
+          "role": "自由译者",
+          "period": "2023.03–2026.10",
+          "start": "2023-03-01",
+          "end": "2026-10-31",
+          "summary": "按委托翻译展览资料、帮助中心内容和双语通讯，交付术语表与修订稿。",
+          "bullets": []
+        }
+      ],
+      "cases": [
+        {
+          "name": "展览导览稿",
+          "category": "文化翻译",
+          "period": "日期未知",
+          "challenge": "展项名称已有不同译法，需先确认对外使用口径。",
+          "actions": [
+            "整理展项译名与策展方确认，翻译导览说明并标注待复核专名。"
+          ],
+          "result": "交付双语导览稿和经确认的译名对照表。",
+          "tools": [
+            "译名表",
+            "双语稿"
+          ],
+          "start": "",
+          "end": ""
+        },
+        {
+          "name": "帮助中心文章",
+          "category": "产品内容",
+          "period": "日期未知",
+          "challenge": "界面按钮名称与原稿不完全一致。",
+          "actions": [
+            "对照实际界面核对按钮和菜单名称，记录原稿中需要确认的步骤。"
+          ],
+          "result": "交付修订译稿和出入清单。",
+          "tools": [
+            "术语表",
+            "修订记录"
+          ],
+          "start": "",
+          "end": ""
+        },
+        {
+          "name": "双语活动通讯",
+          "category": "机构通讯",
+          "period": "日期未知",
+          "challenge": "同一通讯需要同时适应邮件和网页的版面。",
+          "actions": [
+            "核对两个发布版本的日期、地点和链接文案，并调整译文段落长度。"
+          ],
+          "result": "交付邮件和网页使用的双语文稿。",
+          "tools": [
+            "双语校对",
+            "版本核对"
+          ],
+          "start": "",
+          "end": ""
+        }
+      ],
+      "special": [
+        {
+          "title": "译名前置确认",
+          "subtitle": "文化翻译",
+          "summary": "展项名称已有不同译法，需先确认对外使用口径。整理展项译名与策展方确认，翻译导览说明并标注待复核专名。"
+        },
+        {
+          "title": "术语核对",
+          "subtitle": "产品内容",
+          "summary": "界面按钮名称与原稿不完全一致。对照实际界面核对按钮和菜单名称，记录原稿中需要确认的步骤。"
+        },
+        {
+          "title": "修订记录",
+          "subtitle": "机构通讯",
+          "summary": "同一通讯需要同时适应邮件和网页的版面。核对两个发布版本的日期、地点和链接文案，并调整译文段落长度。"
+        }
+      ],
+      "extraTitle": "记录范围",
+      "extras": [
+        "案例日期保留未知，成果以可追溯的交付物为依据。"
+      ],
+      "process": [
+        "确认读者",
+        "校对术语",
+        "记录修订"
+      ],
+      "paths": {
+        "source": "translator/source/",
+        "timelineData": "translator/source/data/timeline.json",
+        "career": "translator/source/output/career/career.md",
+        "facts": "translator/source/references/facts.md",
+        "resume": "translator/resume.zh-CN.md",
+        "report": "translator/match-report.md"
+      },
+      "synthetic": true
     }
   ]
 }

@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "synthetic": true,
+    "title": "顾远禾 · 设备维护技术员（虚构示例）",
+    "subtitle": "全部人物、单位、经历、案例、资格与代码记录均为虚构教学示例，不属于使用者，不可用于真实投递。邮箱仅使用 example.com。",
+    "updatedAt": "2026-12-12",
+    "dateConvention": "任职仅有年月；横轴取月首与月末，案例日期未知。"
+  },
+  "profile": {
+    "name": "顾远禾（虚构示例）",
+    "headline": "设备维护技术员",
+    "careerStart": "2021-09-01",
+    "careerEnd": "2026-06-30"
+  },
+  "leadership": {
+    "phases": [],
+    "metrics": [],
+    "responsibilities": [],
+    "copilot": [],
+    "boundary": ""
+  },
+  "career": [
+    {
+      "id": "E01",
+      "organization": "示例启衡包装工厂",
+      "role": "设备维护技术员",
+      "start": "2021-09-01",
+      "end": "2026-06-30",
+      "summary": "负责包装设备日常点检、维修工单记录和班组交接。"
+    }
+  ],
+  "projects": [
+    {
+      "id": "P01",
+      "name": "封口机异常记录",
+      "nature": "company",
+      "organization": "示例启衡包装工厂",
+      "category": "工单跟踪",
+      "status": "resume-supported",
+      "start": "",
+      "end": "",
+      "tech": [
+        "设备台账",
+        "维修工单"
+      ],
+      "highlights": [
+        "按设备编号和班次汇总封口机异常，并把重复现象关联到工单。",
+        "交付供班组复查的异常记录。"
+      ],
+      "summary": "零散交接信息难以串联同一台设备的反复异常。",
+      "careerIds": [
+        "E01"
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "换班点检",
+      "nature": "company",
+      "organization": "示例启衡包装工厂",
+      "category": "班组交接",
+      "status": "resume-supported",
+      "start": "",
+      "end": "",
+      "tech": [
+        "点检表",
+        "班次记录"
+      ],
+      "highlights": [
+        "和班组核对点检项所在位置，补记异常时间和待检查工项。",
+        "交付更新后的班次点检表。"
+      ],
+      "summary": "不同班次使用的点检记录字段不统一。",
+      "careerIds": [
+        "E01"
+      ]
+    },
+    {
+      "id": "P03",
+      "name": "常用备件核对",
+      "nature": "company",
+      "organization": "示例启衡包装工厂",
+      "category": "库存记录",
+      "status": "resume-supported",
+      "start": "",
+      "end": "",
+      "tech": [
+        "备件台账",
+        "工件标签"
+      ],
+      "highlights": [
+        "按设备型号核对备件标签，并记录待确认的编号差异。",
+        "交付待确认清单，供仓库和维修班组复核。"
+      ],
+      "summary": "台账和实物标签之间存在旧编号差异。",
+      "careerIds": [
+        "E01"
+      ]
+    }
+  ],
+  "repositories": [],
+  "gitEvents": [],
+  "presentation": {
+    "profession": "设备维护技术员",
+    "technical": false,
+    "theme": "sea",
+    "careerTitle": "职业经历",
+    "projectsTitle": "现场维护案例",
+    "projectsIntro": "查看工作约束、本人行动和实际交付。",
+    "sections": [
+      {
+        "id": "practice",
+        "title": "现场记录",
+        "items": [
+          {
+            "title": "点检记录",
+            "factIds": [
+              "X01"
+            ]
+          },
+          {
+            "title": "工单归档",
+            "factIds": [
+              "X01"
+            ]
+          },
+          {
+            "title": "备件盘点",
+            "factIds": [
+              "X01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "education",
+        "title": "教育经历",
+        "items": [
+          {
+            "title": "示例启山职业技术学院",
+            "subtitle": "专科 · 机电一体化技术",
+            "period": "2017–2021",
+            "factIds": [
+              "EDU01"
+            ]
+          }
+        ]
+      }
+    ],
+    "order": [
+      "career",
+      "projects",
+      "practice",
+      "education"
+    ]
+  }
+}

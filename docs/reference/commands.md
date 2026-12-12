@@ -36,6 +36,8 @@ python3 scripts/career.py doctor --smoke
 | `python3 scripts/career.py git …` | 本地仓库、本人邮箱 → 私人 JSON | 不 fetch、不改仓库，映射待本人确认 |
 | `python3 scripts/career.py git --folder … --author-email …` | 项目文件夹 → 多仓库报告与逐提交事件 | 递归读取本地仓库，跳过依赖目录和目录链接；同名仓库以相对路径区分 |
 | `python3 scripts/career.py update --delta …` | 增量资料 → 合并预览 | 默认不写入；`--apply` 保存，确认字段冲突需本人处理 |
+| `python3 scripts/career.py audit --resume 简历.md` | 已保存正文及其依据报告 → 需复核列表 | 检查可解析的事实、状态、来源和占位符 |
+| `python3 scripts/career.py share --project P01 --check` | 分享预检 | 报告可识别的敏感信息和字段位置 |
 | `python3 scripts/career.py share --project P01` | 已选项目 → 离线分享 HTML | 默认隐藏来源、仓库标识和提交明细，不自动发布 |
 | `python3 scripts/career.py package` | 询问版本 → `local/dist/career-resume-skill-输入版本.zip` | 运行包白名单与空模板；自动化加 `--version X.Y.Z`；不含仓库维护文件或 Git 历史 |
 | `python3 scripts/career.py package --include-personal` | 选定资料 → `local/dist/career-resume-skill-personal.zip` | 敏感结构化备份；不含 private 附件、output 简历，不是完整目录备份 |
@@ -99,7 +101,7 @@ python3 scripts/career.py build --output local/output/career/another.md
 | `pnpm package:runtime` | 询问版本后生成通用运行 ZIP；`pnpm package:source /新目录` 导出完整源码目录，不询问版本 |
 | `python3 scripts/career.py package --public-dir /新目录` | 从源码导出完整公共工程；从运行包导出时保持运行布局 |
 | `python3 scripts/career.py package --runtime --public-dir /新目录` | 显式导出精简运行目录，适合交给生态安装器 |
-| `python3 tools/build_site.py --output /临时目录` | 五个职业的公共虚构源 → 个人网页、履历 / 简历阅读页、画廊与履历时间线。只读取 `examples/professions/`，不读取 `local/`；产物不提交 |
+| `python3 tools/build_site.py --output /临时目录` | 八个职业的公共虚构源 → 个人网页、履历 / 简历阅读页、画廊与履历时间线。只读取 `examples/professions/`，不读取 `local/`；产物不提交 |
 
 ### 文档站命令
 
@@ -110,7 +112,7 @@ pnpm docs:build
 pnpm docs:preview
 ```
 
-`pnpm docs:demo` 只重新生成公开虚构网页，不构建整站：原有的 `docs/public/demo/timeline.html`，以及由 `build_site.py` 生成的 `docs/public/demo/professions/`（五个职业的个人网页、履历 / 简历阅读页、画廊与履历时间线）。两者都从 `examples/` 的虚构夹具重建，被 Git 忽略，不读取 `local/`。`docs:dev` 与 `docs:build` 已包含它。
+`pnpm docs:demo` 只重新生成公开虚构网页，不构建整站：原有的 `docs/public/demo/timeline.html`，以及由 `build_site.py` 生成的 `docs/public/demo/professions/`（八个职业的个人网页、履历 / 简历阅读页、画廊与履历时间线）。两者都从 `examples/` 的虚构夹具重建，被 Git 忽略，不读取 `local/`。`docs:dev` 与 `docs:build` 已包含它。
 
 ### 提交与回归检查（源码）
 

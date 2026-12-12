@@ -4,9 +4,9 @@
 from pathlib import Path
 import re
 
-# Five fictional professions share one explicit file layout. These are fixed inventory
+# Fictional professions share one explicit file layout. These are fixed inventory
 # entries, never a directory scan of example data or the private local/ workspace.
-PROFESSION_SLUGS = ('teacher', 'designer', 'sales', 'finance', 'engineer')
+PROFESSION_SLUGS = ('teacher', 'designer', 'sales', 'finance', 'engineer', 'community', 'maintenance', 'translator')
 PROFESSION_FILES = (
     'source/data/timeline.json',
     'source/references/career/README.md',
@@ -86,6 +86,7 @@ PUBLIC_FILES = (
     'docs/guide/using-skill.md',
     'docs/guide/upgrade-skill.md',
     'docs/guide/generate-resume.md',
+    'docs/guide/career-development.md',
     'docs/guide/english-resume.md',
     'docs/guide/export-resume.md',
     'docs/guide/update-career.md',
@@ -124,6 +125,8 @@ PUBLIC_FILES = (
     'references/profession-workflow.md',
     'references/enhancements.md',
     'references/resume-workflow.md',
+    'references/career-development.md',
+    'references/job-search.md',
     'scripts/career_resume/build_career.py',
     'scripts/career.py',
     'scripts/career_resume/__init__.py',
@@ -138,6 +141,8 @@ PUBLIC_FILES = (
     'scripts/career_resume/doctor.py',
     'scripts/career_resume/export_resume.py',
     'scripts/career_resume/export_share.py',
+    'scripts/career_resume/share_review.py',
+    'scripts/career_resume/resume_audit.py',
     'scripts/career_resume/resume_versions.py',
     'scripts/career_resume/file_io.py',
     'scripts/career_resume/presentation.py',
@@ -164,6 +169,7 @@ PUBLIC_FILES = (
     'tests/test_agent_install.py',
     'tests/test_release.py',
     'tests/test_resume_tools.py',
+    'tests/test_resume_audit.py',
     'tests/test_career_cli.py',
     'tests/test_resume_pdf.py',
     'tests/test_international_resume.py',
@@ -199,11 +205,13 @@ RUNTIME_FILES = (
     'scripts/career_resume/file_io.py',
     'scripts/career_resume/presentation.py', 'assets/themes/palette.json',
     'scripts/career_resume/export_resume.py', 'scripts/career_resume/resume_versions.py',
+    'scripts/career_resume/share_review.py', 'scripts/career_resume/resume_audit.py',
+    'references/career-development.md', 'references/job-search.md', 'docs/guide/career-development.md',
     'scripts/career_resume/export_share.py', 'scripts/career_resume/import_git_activity.py', 'scripts/career_resume/init_profile.py',
     'scripts/career_resume/install_skill.py', 'scripts/career_resume/package.py', 'scripts/career_resume/update_profile.py', 'scripts/career_resume/validate.py',
     'scripts/career_resume/workbench_store.py', 'scripts/career_resume/serve_workbench.py',
     'assets/workbench/index.html.txt', 'assets/workbench/workbench.js.txt', 'assets/workbench/workbench.css.txt',
-    # The five-profession showcase is documentation/website material, not a
+    # The multi-profession showcase is documentation/website material, not a
     # runtime dependency; keeping it out preserves the SkillHub file budget.
     # Keep operational instructions offline; the tutorial website stays in source.
     'docs/guide/quick-start.md', 'docs/guide/generate-webpage.md', 'docs/guide/workbench.md',

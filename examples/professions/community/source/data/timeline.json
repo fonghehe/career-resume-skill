@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "synthetic": true,
+    "title": "俞听澜 · 社区运营专员（虚构示例）",
+    "subtitle": "全部人物、单位、经历、案例、资格与代码记录均为虚构教学示例，不属于使用者，不可用于真实投递。邮箱仅使用 example.com。",
+    "updatedAt": "2026-12-12",
+    "dateConvention": "任职仅有年月；横轴取月首与月末，案例日期未知。"
+  },
+  "profile": {
+    "name": "俞听澜（虚构示例）",
+    "headline": "社区运营专员",
+    "careerStart": "2022-07-01",
+    "careerEnd": "2026-10-31"
+  },
+  "leadership": {
+    "phases": [],
+    "metrics": [],
+    "responsibilities": [],
+    "copilot": [],
+    "boundary": ""
+  },
+  "career": [
+    {
+      "id": "E01",
+      "organization": "示例拾光社区中心",
+      "role": "社区运营专员",
+      "start": "2022-07-01",
+      "end": "2026-10-31",
+      "summary": "负责社区活动预约、志愿者排班和居民反馈整理。"
+    }
+  ],
+  "projects": [
+    {
+      "id": "P01",
+      "name": "读书会候补名单",
+      "nature": "company",
+      "organization": "示例拾光社区中心",
+      "category": "活动预约",
+      "status": "resume-supported",
+      "start": "",
+      "end": "",
+      "tech": [
+        "报名表",
+        "通知模板"
+      ],
+      "highlights": [
+        "按报名顺序整理候补名单，并发送到场确认提醒。",
+        "交付候补名单及通知模板，供后续活动使用。"
+      ],
+      "summary": "活动取消后空位未及时通知候补者。",
+      "careerIds": [
+        "E01"
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "周末志愿服务交接",
+      "nature": "company",
+      "organization": "示例拾光社区中心",
+      "category": "志愿协作",
+      "status": "resume-supported",
+      "start": "",
+      "end": "",
+      "tech": [
+        "交接单",
+        "排班表"
+      ],
+      "highlights": [
+        "把签到、场地钥匙和物资核对写入交接单。",
+        "交付供各班次使用的交接单。"
+      ],
+      "summary": "临时换班后，签到和物资交接容易缺项。",
+      "careerIds": [
+        "E01"
+      ]
+    },
+    {
+      "id": "P03",
+      "name": "居民意见汇总",
+      "nature": "company",
+      "organization": "示例拾光社区中心",
+      "category": "服务反馈",
+      "status": "resume-supported",
+      "start": "",
+      "end": "",
+      "tech": [
+        "反馈分类",
+        "匿名汇总"
+      ],
+      "highlights": [
+        "按设施、报名、通知归类居民意见，并去掉身份信息。",
+        "交付匿名意见汇总供例会讨论。"
+      ],
+      "summary": "不同渠道收到的意见难以对照。",
+      "careerIds": [
+        "E01"
+      ]
+    }
+  ],
+  "repositories": [],
+  "gitEvents": [],
+  "presentation": {
+    "profession": "社区运营专员",
+    "technical": false,
+    "theme": "peach",
+    "careerTitle": "职业经历",
+    "projectsTitle": "社区服务案例",
+    "projectsIntro": "查看工作约束、本人行动和实际交付。",
+    "sections": [
+      {
+        "id": "practice",
+        "title": "服务协作",
+        "items": [
+          {
+            "title": "活动报名",
+            "factIds": [
+              "X01"
+            ]
+          },
+          {
+            "title": "志愿者交接",
+            "factIds": [
+              "X01"
+            ]
+          },
+          {
+            "title": "居民反馈",
+            "factIds": [
+              "X01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "education",
+        "title": "教育经历",
+        "items": [
+          {
+            "title": "示例新桥学院",
+            "subtitle": "本科 · 社会工作",
+            "period": "2017–2021",
+            "factIds": [
+              "EDU01"
+            ]
+          }
+        ]
+      }
+    ],
+    "order": [
+      "career",
+      "projects",
+      "practice",
+      "education"
+    ]
+  }
+}

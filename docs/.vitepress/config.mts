@@ -28,23 +28,25 @@ export default defineConfig({
       {
         text: '开始使用',
         items: [
-          { text: '快速开始：履历到简历', link: '/guide/quick-start' },
-          { text: '多智能体安装与调用', link: '/guide/using-skill' },
+          { text: '第一次怎么用', link: '/guide/quick-start' },
+          { text: '安装与开始使用', link: '/guide/using-skill' },
           { text: '更新到新版本', link: '/guide/upgrade-skill' },
-          { text: '五个职业示例', link: '/examples' },
-          { text: '两阶段文字示例', link: '/example' },
+          { text: '不同工作背景的示例', link: '/examples' },
+          { text: '从履历到简历的示例', link: '/example' },
         ],
       },
       {
         text: '日常使用',
         items: [
           { text: '生成第一份履历', link: '/guide/first-library' },
-          { text: '回顾多年项目与经历', link: '/guide/review-career' },
+          { text: '在网页里编辑履历', link: '/guide/workbench' },
+          { text: '回顾工作与经历', link: '/guide/review-career' },
           { text: '补充、更正与维护', link: '/guide/update-career' },
           { text: '根据履历生成简历', link: '/guide/generate-resume' },
           { text: '英文简历与海外投递', link: '/guide/english-resume' },
           { text: '导出中英文 Word / PDF', link: '/guide/export-resume' },
           { text: '准备面试材料', link: '/guide/prepare-interview' },
+          { text: '简历检查、述职与求职复盘', link: '/guide/career-development' },
         ],
       },
       {
@@ -52,10 +54,9 @@ export default defineConfig({
         collapsed: false,
         items: [
           { text: '导入旧简历', link: '/guide/import-resume' },
-          { text: '补充项目与技术案例', link: '/guide/project-cases' },
+          { text: '把一件工作整理成案例', link: '/guide/project-cases' },
           { text: '本地 Git 证据与统计', link: '/guide/git-timeline' },
           { text: '生成离线履历网页', link: '/guide/generate-webpage' },
-          { text: '在网页里编辑履历', link: '/guide/workbench' },
         ],
       },
       {

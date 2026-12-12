@@ -153,6 +153,26 @@ class EnhancementTests(unittest.TestCase):
         with self.assertRaises(FileExistsError): export(self.root,['P01'],target)
         with self.assertRaises(ValueError): export(self.root,['P01'],self.root/'data/timeline.json')
 
+    def test_share_preflight_reports_sensitive_free_text_before_export(self):
+        project = self.data['projects'][0]
+        project['summary'] = (f"{project['organization']}联系 demo@example.com，"
+                              "示例客户可查看 https://example.com/status 或 /Users/demo/report。")
+        project['highlights'] = ['虚构联系方式 138 0000 0000']
+        path = self.root / 'data/timeline.json'
+        path.write_text(json.dumps(self.data), encoding='utf-8')
+        before = path.read_bytes()
+        target = self.root / 'output' / 'checked.html'
+        messages = []
+        self.assertIsNone(export(self.root, [project['id']], target, check_only=True,
+                                 sensitive=['示例客户'], report=messages.append))
+        self.assertFalse(target.exists())
+        text = '\n'.join(messages)
+        for value in ('projects.P01.summary', '邮箱', '链接', '本地路径', '原组织名',
+                      '指定敏感词', 'projects.P01.highlights[1]', '电话号码'):
+            self.assertIn(value, text)
+        self.assertNotIn('demo@example.com', text)
+        self.assertEqual(path.read_bytes(), before)
+
     def test_share_selected_counts_and_optional_attachments(self):
         safe=share_data(self.data,['P03'])
         self.assertEqual(sum(r['count'] for r in safe['repositories']),5)

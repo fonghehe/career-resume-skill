@@ -10,6 +10,7 @@ from career_resume.cli_support import fail
 ROOT = Path(__file__).resolve().parents[1]
 FORWARDED = {
     'install': 'install_skill', 'package': 'package', 'git': 'import_git_activity',
+    'audit': 'resume_audit',
     'update': 'update_profile', 'share': 'export_share', 'versions': 'resume_versions',
 }
 

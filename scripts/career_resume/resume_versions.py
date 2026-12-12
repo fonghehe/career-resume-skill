@@ -14,7 +14,11 @@ FACT_ID = re.compile(r'[A-Z]+[0-9]+(?:-[A-Z0-9]+)*')
 ID_IN_CELL = re.compile(r'(?<![A-Za-z0-9_-])' + FACT_ID.pattern + r'(?![A-Za-z0-9_-])')
 
 
-def evidence(report):
+def markdown_cells(line):
+    return [cell.strip() for cell in re.split(r'(?<!\\)\|', line.strip('|'))]
+
+
+def evidence(report, *, include_source=False):
     """Read the existing report template's claim and ID columns only."""
     rows = []
     in_section = False
@@ -27,11 +31,11 @@ def evidence(report):
             in_section = line == '## 正文依据'
         if not in_section or not line.startswith('|'):
             continue
-        cells = re.split(r'(?<!\\)\|', line.strip('|'))
+        cells = markdown_cells(line)
         if len(cells) < 2:
             incomplete = True
             continue
-        claim, ids = (cell.strip() for cell in cells[:2])
+        claim, ids = cells[:2]
         if claim.startswith(('简历位置', '正文位置')) or re.fullmatch(r'[-: ]+', claim):
             continue
         facts = set(ID_IN_CELL.findall(ids))
@@ -40,7 +44,8 @@ def evidence(report):
         if re.search(r'/\s*[A-Z][A-Z0-9]*(?![A-Za-z0-9_-])', ids):
             incomplete = True
         if facts and claim:
-            rows.append((claim, facts))
+            row = (claim, facts)
+            rows.append((*row, cells[2] if len(cells) >= 4 else '') if include_source else row)
         else:
             incomplete = True
     return rows, incomplete or not rows
@@ -74,7 +79,7 @@ def impact(profile, facts):
     return lines or ['No saved claim mappings reference those exact IDs.']
 
 
-def compare(before, after, language):
+def compare(before, after, language, *, show_claims=False):
     versions = (Path(before), Path(after))
     if any(item.is_symlink() for path in versions for item in (path, *path.parents)):
         raise ValueError('Refusing a symlink resume version.')
@@ -83,7 +88,7 @@ def compare(before, after, language):
     result = list(unified_diff(*contents, fromfile=str(before), tofile=str(after), lineterm=''))
     if not result:
         result = ['No changes in the selected resume text.']
-    mappings = []
+    mappings, claims = [], []
     for path in versions:
         report = path / 'match-report.md'
         if report.exists() or report.is_symlink():
@@ -93,9 +98,14 @@ def compare(before, after, language):
         if incomplete:
             result.append(f'{path}: claim mapping missing or incomplete.')
         mappings.append(set().union(*(ids for _, ids in rows)))
+        claims.append({(claim, tuple(sorted(ids))) for claim, ids in rows})
     for label, ids in (('Added citations', mappings[1] - mappings[0]),
                        ('Removed citations', mappings[0] - mappings[1])):
         result.append(f'{label} (from available mappings): {", ".join(sorted(ids)) or "—"}')
+    if show_claims:
+        for label, rows in (('Before only', claims[0] - claims[1]),
+                            ('After only', claims[1] - claims[0])):
+            result.extend(f'{label}: {claim} | {", ".join(ids)}' for claim, ids in sorted(rows))
     return result
 
 
@@ -106,12 +116,13 @@ def main(argv=None, *, root=ROOT):
     diff.add_argument('before', type=Path)
     diff.add_argument('after', type=Path)
     diff.add_argument('--language', choices=('zh-CN', 'en'), default='zh-CN')
+    diff.add_argument('--claims', action='store_true', help='Also list changed claim and citation pairs')
     check = modes.add_parser('impact', help='Find saved claims that cite corrected facts')
     check.add_argument('--fact', nargs='+', required=True, metavar='ID')
     args = parser.parse_args(argv)
     try:
         if args.mode == 'compare':
-            lines = compare(Path(root) / args.before, Path(root) / args.after, args.language)
+            lines = compare(Path(root) / args.before, Path(root) / args.after, args.language, show_claims=args.claims)
         else:
             lines = impact(profile_root(root), set(args.fact))
     except (ValueError, OSError) as exc:

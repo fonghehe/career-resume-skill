@@ -382,8 +382,8 @@ def render_gallery(examples, palette):
         nav('职业表达示例集', 'CAREER STUDIES / 虚构', [('设定数据', 'examples.json'),
                                                  ('说明', 'README.md')]) +
         '<main class="shell"><section class="gallery-hero">'
-        '<div class="eyebrow">FIVE PROFESSIONS · ONE FACT CHAIN</div>'
-        '<h1>五种职业，<br>同一条事实链。</h1>'
+        '<div class="eyebrow">CAREER EXAMPLES</div>'
+        '<h1>不同职业的履历示例</h1>'
         '<p>每个示例都从带来源的事实记录出发，聚合为完整文字履历，再选材成简历，并生成面向访客的个人网页与履历时间线。'
         '模块随职业变化，案例说明问题、本人行动与结果；配色来自固定 HEX 调色板。全部网页离线可用，不加载外部资源。</p>'
         '<div class="buttons"><a class="btn primary" href="teacher/index.html">从第一个示例开始 ↗</a>'
@@ -391,7 +391,7 @@ def render_gallery(examples, palette):
         f'<div class="gallery-grid">{"".join(cards)}</div>'
         '<footer class="footer"><div>© career-resume-skill · 全部为虚构教学示例</div>'
         '<div>人物、单位、经历、案例、资格与邮箱均为设定，不可用于真实投递</div></footer></main>')
-    return page('五种职业，五份个人表达 · 虚构示例集', body, accent='#2E79A6', tint='#EDF6FC')
+    return page('职业履历与简历 · 虚构示例集', body, accent='#2E79A6', tint='#EDF6FC')
 
 
 def validate_example_data(data, palette):

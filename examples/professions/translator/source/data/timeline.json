@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "synthetic": true,
+    "title": "温亦舟 · 自由译者（虚构示例）",
+    "subtitle": "全部人物、单位、经历、案例、资格与代码记录均为虚构教学示例，不属于使用者，不可用于真实投递。邮箱仅使用 example.com。",
+    "updatedAt": "2026-12-12",
+    "dateConvention": "任职仅有年月；横轴取月首与月末，案例日期未知。"
+  },
+  "profile": {
+    "name": "温亦舟（虚构示例）",
+    "headline": "自由译者",
+    "careerStart": "2023-03-01",
+    "careerEnd": "2026-10-31"
+  },
+  "leadership": {
+    "phases": [],
+    "metrics": [],
+    "responsibilities": [],
+    "copilot": [],
+    "boundary": ""
+  },
+  "career": [
+    {
+      "id": "E01",
+      "organization": "示例自由接单",
+      "role": "自由译者",
+      "start": "2023-03-01",
+      "end": "2026-10-31",
+      "summary": "按委托翻译展览资料、帮助中心内容和双语通讯，交付术语表与修订稿。"
+    }
+  ],
+  "projects": [
+    {
+      "id": "P01",
+      "name": "展览导览稿",
+      "nature": "personal",
+      "organization": "示例自由接单",
+      "category": "文化翻译",
+      "status": "resume-supported",
+      "start": "",
+      "end": "",
+      "tech": [
+        "译名表",
+        "双语稿"
+      ],
+      "highlights": [
+        "整理展项译名与策展方确认，翻译导览说明并标注待复核专名。",
+        "交付双语导览稿和经确认的译名对照表。"
+      ],
+      "summary": "展项名称已有不同译法，需先确认对外使用口径。",
+      "careerIds": [
+        "E01"
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "帮助中心文章",
+      "nature": "personal",
+      "organization": "示例自由接单",
+      "category": "产品内容",
+      "status": "resume-supported",
+      "start": "",
+      "end": "",
+      "tech": [
+        "术语表",
+        "修订记录"
+      ],
+      "highlights": [
+        "对照实际界面核对按钮和菜单名称，记录原稿中需要确认的步骤。",
+        "交付修订译稿和出入清单。"
+      ],
+      "summary": "界面按钮名称与原稿不完全一致。",
+      "careerIds": [
+        "E01"
+      ]
+    },
+    {
+      "id": "P03",
+      "name": "双语活动通讯",
+      "nature": "personal",
+      "organization": "示例自由接单",
+      "category": "机构通讯",
+      "status": "resume-supported",
+      "start": "",
+      "end": "",
+      "tech": [
+        "双语校对",
+        "版本核对"
+      ],
+      "highlights": [
+        "核对两个发布版本的日期、地点和链接文案，并调整译文段落长度。",
+        "交付邮件和网页使用的双语文稿。"
+      ],
+      "summary": "同一通讯需要同时适应邮件和网页的版面。",
+      "careerIds": [
+        "E01"
+      ]
+    }
+  ],
+  "repositories": [],
+  "gitEvents": [],
+  "presentation": {
+    "profession": "自由译者",
+    "technical": false,
+    "theme": "lavender",
+    "careerTitle": "职业经历",
+    "projectsTitle": "精选译作",
+    "projectsIntro": "查看工作约束、本人行动和实际交付。",
+    "sections": [
+      {
+        "id": "practice",
+        "title": "译稿交付",
+        "items": [
+          {
+            "title": "译名前置确认",
+            "factIds": [
+              "X01"
+            ]
+          },
+          {
+            "title": "术语核对",
+            "factIds": [
+              "X01"
+            ]
+          },
+          {
+            "title": "修订记录",
+            "factIds": [
+              "X01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "education",
+        "title": "教育经历",
+        "items": [
+          {
+            "title": "示例观澜学院",
+            "subtitle": "本科 · 翻译",
+            "period": "2017–2021",
+            "factIds": [
+              "EDU01"
+            ]
+          }
+        ]
+      }
+    ],
+    "order": [
+      "career",
+      "projects",
+      "practice",
+      "education"
+    ]
+  }
+}

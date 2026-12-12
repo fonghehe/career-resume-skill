@@ -6,11 +6,13 @@ import copy
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import sys
 
 from career_resume.build_timeline import build_project_details, render_html, validate_data
 from career_resume.career_data import checked_local, project_ids, activity
 from career_resume.cli_support import fail
 from career_resume.file_io import write_new
+from career_resume.share_review import SHARE_SUBTITLE, organization_names, review
 
 
 
@@ -70,7 +72,7 @@ def share_data(data, selected, *, name='', keep_companies=False):
     starts = sorted(c['start'] for c in career if c.get('start'))
     ends = sorted(c['end'] for c in career if c.get('end'))
     result = {'meta': {'title': (name + ' · ' if name else '') + '项目履历 · 分享版',
-                       'subtitle': '所选项目与任职阶段摘要；不含来源原文、邮箱、仓库路径和提交明细。',
+                       'subtitle': SHARE_SUBTITLE,
                        'updatedAt': data['meta']['updatedAt'], 'synthetic': data['meta'].get('synthetic', False)},
               'profile': {'headline': '所选项目概览', 'careerStart': starts[0] if starts else '', 'careerEnd': ends[-1] if ends else ''},
               'leadership': {'phases': [], 'metrics': [], 'responsibilities': [], 'copilot': [], 'boundary': ''},
@@ -90,11 +92,21 @@ def share_details(data, root=None, *, original=None, include_attachments=False):
     return details
 
 
-def export(root, selected, output=None, *, name='', keep_companies=False, include_attachments=False):
+def export(root, selected, output=None, *, name='', keep_companies=False, include_attachments=False,
+           check_only=False, sensitive=(), report=None):
     from career_resume.career_data import profile_root
     root = profile_root(root)
     source = json.loads(checked_local(root, 'data/timeline.json').read_text())
     data = share_data(source, selected, name=name, keep_companies=keep_companies)
+    if report is not None:
+        findings = review(data, () if keep_companies else organization_names(source), sensitive)
+        if include_attachments:
+            findings.append('已选择包含附件，请逐个检查内容及文件名。')
+        for finding in findings:
+            report('需复核 · ' + finding)
+        report(f'发现 {len(findings)} 项需复核。请同时检查未识别的敏感文字。')
+    if check_only:
+        return None
     original = build_project_details(source, root) if include_attachments else None
     details = share_details(data, original=original, include_attachments=include_attachments)
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
@@ -115,10 +127,17 @@ def main(argv=None, *, root=ROOT):
     parser.add_argument('--name', default='', help='Optional display name for this copy')
     parser.add_argument('--keep-company-names', action='store_true')
     parser.add_argument('--include-attachments', action='store_true', help='Only after reviewing images/documents for sharing')
+    parser.add_argument('--check', action='store_true', help='Inspect the selected share without creating a file')
+    parser.add_argument('--sensitive', action='append', default=[], metavar='TEXT',
+                        help='Also flag this text in the selected content; may be repeated')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args(argv)
     try:
-        print(export(args.workspace, args.project, args.output, name=args.name,
-                     keep_companies=args.keep_company_names, include_attachments=args.include_attachments))
+        target = export(args.workspace, args.project, args.output, name=args.name,
+                        keep_companies=args.keep_company_names, include_attachments=args.include_attachments,
+                        check_only=args.check, sensitive=args.sensitive,
+                        report=print if args.check else lambda line: print(line, file=sys.stderr))
+        if target is not None:
+            print(target)
     except (ValueError, OSError, KeyError, TypeError) as exc:
         return fail(exc)

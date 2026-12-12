@@ -1,6 +1,6 @@
 ---
 name: career-resume-skill
-description: 为不同职业整理和维护带来源的个人履历，基于履历生成中英文简历、导出 Word / PDF、生成个人履历网页。适用于导入旧简历、补充或更正经历、岗位选材和职业回顾，不预设软件开发背景。
+description: 为不同职业整理和维护带来源的个人履历，基于履历生成中英文简历、导出 Word / PDF、生成个人履历网页。适用于导入旧简历、补充或更正经历、岗位选材、简历审查、模拟面试和职业回顾，不预设软件开发背景。
 ---
 
 # 先生成履历，再根据履历生成简历
@@ -28,6 +28,9 @@ description: 为不同职业整理和维护带来源的个人履历，基于履�
 | 导出已有中英文简历为 Word / PDF | 读导出教程（`docs/guide/export-resume.md`），仅转换指定正文；`resume.en.md` 自动采用国际版式，PDF 从同一 DOCX 转换 | [导出文件](https://fonghehe.github.io/career-resume-skill/guide/export-resume.html) |
 | 生成完整简历或岗位版本 | 读简历流程（`references/resume-workflow.md`），复用最新履历；首次提供经历则先保存最小履历，再在同轮交付正文和报告 | [生成简历](https://fonghehe.github.io/career-resume-skill/guide/generate-resume.html) |
 | 英文简历、海外投递、中英双语版本 | 先读英文简历与国际版式（`references/english-resume.md`），再按简历流程（`references/resume-workflow.md`）选材；用 `assets/templates/resume-en-template.md` 写 `resume.en.md`，导出加 `--layout international` | [英文与双语](https://fonghehe.github.io/career-resume-skill/guide/english-resume.html) |
+| 检查简历是否有夸大、过期事实或双语差异 | 按简历流程（`references/resume-workflow.md`）的「简历审查」运行本地检查并核对正文 | [简历审查](https://fonghehe.github.io/career-resume-skill/guide/career-development.html) |
+| 挖掘经历亮点、分析职业能力、准备述职或绩效材料 | 读`references/career-development.md` 对应小节，按实际工作和证据组织 | [经历与职业发展](https://fonghehe.github.io/career-resume-skill/guide/career-development.html) |
+| 模拟面试、记录投递或复盘求职 | 读`references/job-search.md` 对应小节；模拟面试逐题交互 | [面试与求职记录](https://fonghehe.github.io/career-resume-skill/guide/career-development.html) |
 | 面试材料 / 项目讲述 | 读简历流程（`references/resume-workflow.md`）的面试约定，复用已有事实，不要求先生成简历 | [面试准备](https://fonghehe.github.io/career-resume-skill/guide/prepare-interview.html) |
 | 本地 Git、附件关联、展示数据更新 / 撤回、分享 | 读维护与分享（`references/enhancements.md`）的对应部分；这些工具不替代 Markdown 事实维护 | [维护与分享](https://fonghehe.github.io/career-resume-skill/guide/privacy.html) |
 | 网页编辑、维护与本地工作台 | 读工作台教程（`docs/guide/workbench.md`），用当前完整工作副本运行 `scripts/career.py workbench`；字段与展示边界见事实约定 | [本地工作台](https://fonghehe.github.io/career-resume-skill/guide/workbench.html) |

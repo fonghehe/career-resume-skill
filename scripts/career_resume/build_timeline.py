@@ -5,6 +5,7 @@ from career_resume import ROOT
 import base64
 import copy
 
+from career_resume.share_review import PATTERNS, SHARE_SUBTITLE
 from career_resume.career_data import checked_local, parse_iso_datetime, project_ids
 from career_resume.file_io import atomic_write
 from career_resume.presentation import THEMES, profession_modules, theme_colors, validate_presentation, technical_view
@@ -436,17 +437,19 @@ HTML = r'''<!doctype html>
       </div>
       <span class="filter-note" id="scopeNote">公司、项目和代码记录同步筛选</span>
       <details class="share-options"><summary>分享当前范围</summary><div class="share-controls">
-      <button class="control" id="downloadShare" type="button">下载当前范围分享页</button>
+      <button class="control" id="downloadShare" type="button">检查当前范围并预览分享页</button>
       <label class="filter-note"><input type="checkbox" id="shareCompanies">保留公司名称</label>
       <label class="filter-note"><input type="checkbox" id="shareAttachments">包含已检查的项目附件</label>
-      <span class="filter-note">分享页保留项目名称、职责、阶段和任职摘要；下载后检查文字与可选附件再分享。</span>
+      <span class="filter-note">分享页保留项目名称、职责、阶段和任职摘要；下载前检查文字与可选附件。</span>
       </div></details>
     </div></details>
     </div>
 
     <section id="shareResult" hidden aria-live="polite">
-      <a id="shareDownload" download="career-share.html">分享页已生成 · 下载 HTML</a>
-      <details><summary>预览分享内容</summary><iframe class="share-preview" id="sharePreview" title="分享内容预览" sandbox="allow-scripts"></iframe></details>
+      <p id="shareReviewNote"></p>
+      <ul id="shareReviewFindings"></ul>
+      <a id="shareDownload" download="career-share.html">下载分享 HTML</a>
+      <details open><summary>预览分享内容</summary><iframe class="share-preview" id="sharePreview" title="分享内容预览" sandbox="allow-scripts"></iframe></details>
     </section>
 
     __PROFESSION_MODULES__
@@ -675,6 +678,32 @@ HTML = r'''<!doctype html>
       }
       return {monthly,modules,types};
     }
+    function reviewShare(data, names, hasAttachments) {
+      const patterns = Object.entries(__SHARE_PATTERNS__).map(([label, pattern]) => [label, new RegExp(pattern, 'i')]);
+      const findings = [];
+      const scan = (value, path) => {
+        if (Array.isArray(value)) value.forEach((item, i) => scan(item, `${path}[${i+1}]`));
+        else if (value && typeof value === 'object') {
+          Object.entries(value).forEach(([key, item]) => scan(item, `${path}.${key}`));
+        } else if (typeof value === 'string') {
+          const labels = patterns.filter(([,pattern]) => pattern.test(value)).map(([label]) => label);
+          if (names.some(name => value.toLowerCase().includes(name))) labels.push('原组织名');
+          if (labels.length) findings.push(`${path} · ${labels.join('、')}`);
+        }
+      };
+      scan(data.meta.title, 'meta.title');
+      for (const group of ['career', 'projects']) {
+        for (const row of data[group]) scan(row, `${group}.${row.id}`);
+      }
+      if (hasAttachments) findings.push('已包含附件，请逐个检查内容及文件名。');
+      const items = findings.map(text => {
+        const item = document.createElement('li');
+        item.textContent = text;
+        return item;
+      });
+      $('shareReviewFindings').replaceChildren(...items);
+      $('shareReviewNote').textContent = `发现 ${findings.length} 项需复核。请在下载前查看预览，并检查客户名等未识别的敏感文字。`;
+    }
     function downloadShare() {
       const projects = viewProjects();
       if (!projects.length) { $('scopeNote').textContent='当前范围没有项目可导出。'; return; }
@@ -712,7 +741,7 @@ HTML = r'''<!doctype html>
           projectIds:mapped,projectCounts:counts,activity:{monthly},firstMessage:'',lastMessage:''});
       }
       const starts=career.map(c=>c.start).filter(Boolean).sort(), ends=career.map(c=>c.end).filter(Boolean).sort();
-      const safe = {meta:{title:'项目履历 · 分享版',subtitle:'所选项目与任职阶段摘要；不含来源原文、邮箱、仓库路径和提交明细。',updatedAt:DATA.meta.updatedAt,synthetic:!!DATA.meta.synthetic},
+      const safe = {meta:{title:'项目履历 · 分享版',subtitle:__SHARE_SUBTITLE__,updatedAt:DATA.meta.updatedAt,synthetic:!!DATA.meta.synthetic},
         profile:{headline:'所选项目概览',careerStart:starts[0] || '',careerEnd:ends.at(-1) || ''},
         presentation:{theme:$('pageTheme')?.value || DATA.presentation?.theme || 'sky'},
         leadership:{phases:[],metrics:[],responsibilities:[],copilot:[],boundary:''},career,projects:safeProjects,repositories:repos,gitEvents:[]};
@@ -746,6 +775,8 @@ HTML = r'''<!doctype html>
       clone.querySelector('#fact-source-details').textContent='{}';
       clone.querySelectorAll('.module').forEach(el => el.open = false);
       clone.querySelector('#shareResult').hidden=true;
+      clone.querySelector('#shareReviewFindings').textContent='';
+      clone.querySelector('#shareReviewNote').textContent='';
       clone.querySelector('#sharePreview').removeAttribute('srcdoc');
       clone.querySelector('#shareDownload').removeAttribute('href');
       const html='<!doctype html>\n'+clone.outerHTML;
@@ -754,8 +785,11 @@ HTML = r'''<!doctype html>
       const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
       $('shareDownload').href=url;
       $('sharePreview').srcdoc=html;
+      const names = keepCompanies ? [] : [...new Set([...DATA.career, ...DATA.projects]
+        .flatMap(row => [row.organization, row.groupOrganization])
+        .filter(name => name?.trim()).map(name => name.toLowerCase()))];
+      reviewShare(safe, names, Object.values(details).some(item => item.attachments.length));
       $('shareResult').hidden=false;
-      $('shareDownload').click();
     }
     function renderAll() {
       $('shareResult').hidden=true;
@@ -1127,6 +1161,9 @@ HTML = r'''<!doctype html>
       [...years].sort().reverse().forEach(y => $('yearFilter').appendChild(new Option(y,y)));
       for (const id of ['companyFilter','yearFilter']) $(id).addEventListener('change', () => {gitLimit=30; renderAll();});
       $('downloadShare').addEventListener('click',downloadShare);
+      for (const id of ['shareCompanies', 'shareAttachments']) {
+        $(id).addEventListener('change', () => { $('shareResult').hidden=true; });
+      }
       $('resetFilters').addEventListener('click', () => {
         for (const id of ['companyFilter','yearFilter','search','category','gitProject','gitRepository','gitSearch']) $(id).value='';
         gitLimit=30; renderAll();
@@ -1568,6 +1605,8 @@ def render_html(data, details, sources=None, *, local_demo=False, show_empty=Fal
             .replace('__LOCAL_DEMO_LINK__',
                      '<a id="localDemoLink" href="../output/demo/showcase/project-timeline.html">打开虚构示例</a>'
                      if local_demo and show_empty else '')
+            .replace('__SHARE_PATTERNS__', encode_json_for_html(PATTERNS))
+            .replace('__SHARE_SUBTITLE__', encode_json_for_html(SHARE_SUBTITLE))
             .replace('__TIMELINE_DATA__', encode_json_for_html(data))
             .replace('__PROJECT_DETAILS__', encode_json_for_html(details))
             .replace('__SOURCE_DETAILS__', encode_json_for_html(sources or {})))

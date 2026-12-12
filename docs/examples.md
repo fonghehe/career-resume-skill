@@ -12,18 +12,24 @@ const sites = [
     intro: '应收核对、月结支持与费用流程，强调口径一致和可复核底稿。' },
   { slug: 'engineer', name: '沈亦川', role: '软件工程师', theme: '晴空蓝',
     intro: '订单状态、实时事件与共享组件，项目环境与本人贡献分开记录。' },
+  { slug: 'community', name: '俞听澜', role: '社区运营专员', theme: '杏桃橙',
+    intro: '活动预约、志愿者排班、居民反馈与可追溯的服务交接。' },
+  { slug: 'maintenance', name: '顾远禾', role: '设备维护技术员', theme: '海盐青',
+    intro: '日常点检、异常工单和备件核对，用交付记录支撑现场经验。' },
+  { slug: 'translator', name: '温亦舟', role: '自由译者', theme: '雾紫',
+    intro: '按委托整理导览、产品帮助与双语通讯的翻译和术语核对。' },
 ]
 </script>
 
-# 五个职业的履历、简历与个人网页
+# 八个职业的履历、简历与个人网页
 
-> **全部为虚构教学示例。** 人物、单位、经历、案例、资格、邮箱和代码记录均为设定，不属于使用者，不可用于真实投递；邮箱只用 `example.com`，单位名称一律带「示例」前缀。五份展示数据都设置了 `meta.synthetic: true`，网页会显示虚构提示。
+> **全部为虚构教学示例。** 人物、单位、经历、案例、资格、邮箱和代码记录均为设定，不属于使用者，不可用于真实投递；邮箱只用 `example.com`，单位名称一律带「示例」前缀。八份展示数据都设置了 `meta.synthetic: true`，网页会显示虚构提示。
 
-这组示例把同一条链路跑了五遍：**带来源的事实记录 → 完整文字履历 → 中英文岗位简历 → 面向访客的个人网页与履历时间线**。职业不同，网页模块和配色也不同；简历只从履历中选材，不反向改写履历源记录。
+这组示例把同一条链路跑了八遍：**带来源的事实记录 → 完整文字履历 → 中英文岗位简历 → 面向访客的个人网页与履历时间线**。职业不同，网页模块和配色也不同；简历只从履历中选材，不反向改写履历源记录。
 
 ## 在线浏览
 
-<a :href="withBase('/demo/professions/index.html')" target="_blank" rel="noreferrer">打开五个职业的示例集（新窗口）↗</a>
+<a :href="withBase('/demo/professions/index.html')" target="_blank" rel="noreferrer">打开八个职业的示例集（新窗口）↗</a>
 
 每个示例都含 2 段任职、3 个可展开的案例、职业专属模块与固定 HEX 配色，并且都能从个人网页跳到完整履历、简历、依据报告和履历时间线。
 
@@ -48,7 +54,7 @@ const sites = [
 示例正文提交在 `examples/professions/`，可在 GitHub 上直接阅读 Markdown：
 
 - [示例设定与目录说明](https://github.com/fonghehe/career-resume-skill/blob/main/examples/professions/README.md)
-- [五个职业的网页设定 `examples.json`](https://github.com/fonghehe/career-resume-skill/blob/main/examples/professions/examples.json)
+- [八个职业的网页设定 `examples.json`](https://github.com/fonghehe/career-resume-skill/blob/main/examples/professions/examples.json)
 - 每个职业目录下：`source/references/`（档案、事实、案例卡、虚构来源）、`source/data/timeline.json`（展示数据）、`resume.zh-CN.md`、`resume.en.md`（中英文简历）、`match-report.md`（依据与边界）。
 
 完整文字履历从 `source/references/` 在构建时聚合；源目录不重复提交生成的 `source/output/`。仓库**不提交** PDF、DOCX 和生成网页：它们是导出产物，正文只保留一份，避免两处不同步。`tools/build_site.py` 从这些源数据重建页面，`pnpm docs:demo`（`docs:build` 会自动先执行）生成到被 Git 忽略的 `docs/public/demo/professions/`。构建同时生成中英文 Word 下载文件，英文为国际版式。PDF 可按[导出教程](guide/export-resume.md)从对应正文或 DOCX 本地转换，不要求文档构建环境安装 LibreOffice。
@@ -61,4 +67,4 @@ const sites = [
 
 另有一组更小的[两阶段文字示例](example.md)：从虚构输入到履历、简历、依据报告和可选网页，适合先看最小链路。
 
-<iframe :src="withBase('/demo/professions/index.html')" title="五个虚构职业的示例集" style="width:100%;height:620px;border:1px solid var(--vp-c-divider);border-radius:12px;margin-top:24px" loading="lazy"></iframe>
+<iframe :src="withBase('/demo/professions/index.html')" title="八个虚构职业的示例集" style="width:100%;height:620px;border:1px solid var(--vp-c-divider);border-radius:12px;margin-top:24px" loading="lazy"></iframe>
