@@ -44,7 +44,107 @@ def profession_public_files():
     )
 
 
+# List the runtime dependencies once. Both kinds of export use these same
+# paths, apart from the web resources and root documents mapped below.
+SHARED_FILES = (
+    'SKILL.md',
+    'agents/openai.yaml',
+
+    'assets/templates/agent-entry-template.md',
+    'assets/templates/career-kb-template.md',
+    'assets/templates/interview-template.md',
+    'assets/templates/match-report-template.md',
+    'assets/templates/project-template.md',
+    'assets/templates/resume-en-template.md',
+    'assets/templates/resume-template.md',
+    'assets/themes/palette.json',
+
+    'docs/guide/career-development.md',
+    'docs/guide/export-resume.md',
+    'docs/guide/generate-webpage.md',
+    'docs/guide/quick-start.md',
+    'docs/guide/troubleshooting.md',
+    'docs/guide/workbench.md',
+    'docs/reference/data-model.md',
+
+    'examples/career-demo/data/timeline.json',
+    'examples/career-demo/references/attachments/demo-phases.md',
+    'examples/career-demo/references/attachments/demo-release.md',
+    'examples/career-demo/references/projects/sample-console.md',
+    'examples/career-demo/references/projects/sample-notebook.md',
+    'examples/career-demo/references/projects/sample-portal.md',
+    'examples/career-demo/references/sources/demo-resume.md',
+    'examples/resume-demo/career.md',
+    'examples/resume-demo/jd-comparison.md',
+    'examples/resume-demo/match-report.md',
+    'examples/resume-demo/period-review.md',
+    'examples/resume-demo/request.md',
+    'examples/resume-demo/resume.en.md',
+    'examples/resume-demo/resume.zh-CN.md',
+
+    'references/career-development.md',
+    'references/career-workflow.md',
+    'references/english-resume.md',
+    'references/enhancements.md',
+    'references/fact-contract.md',
+    'references/job-search.md',
+    'references/profession-workflow.md',
+    'references/resume-style.md',
+    'references/resume-workflow.md',
+
+    'scripts/career.py',
+    'scripts/career_resume/__init__.py',
+    'scripts/career_resume/bundle.py',
+    'scripts/career_resume/cli_support.py',
+    'scripts/career_resume/file_io.py',
+    'scripts/career_resume/resume/__init__.py',
+    'scripts/career_resume/resume/audit.py',
+    'scripts/career_resume/resume/export.py',
+    'scripts/career_resume/resume/versions.py',
+    'scripts/career_resume/runtime/__init__.py',
+    'scripts/career_resume/runtime/demo.py',
+    'scripts/career_resume/runtime/doctor.py',
+    'scripts/career_resume/runtime/install.py',
+    'scripts/career_resume/runtime/package.py',
+    'scripts/career_resume/web/__init__.py',
+    'scripts/career_resume/web/presentation.py',
+    'scripts/career_resume/web/share.py',
+    'scripts/career_resume/web/share_review.py',
+    'scripts/career_resume/web/timeline.py',
+    'scripts/career_resume/workbench/__init__.py',
+    'scripts/career_resume/workbench/server.py',
+    'scripts/career_resume/workbench/store.py',
+    'scripts/career_resume/workspace/__init__.py',
+    'scripts/career_resume/workspace/build.py',
+    'scripts/career_resume/workspace/data.py',
+    'scripts/career_resume/workspace/git_activity.py',
+    'scripts/career_resume/workspace/initialize.py',
+    'scripts/career_resume/workspace/update.py',
+    'scripts/career_resume/workspace/validate.py',
+)
+
+# Keep native filenames in the repository. The text-only SkillHub runtime
+# uses the same bytes with a .txt suffix and serves them with their real MIME type.
+PAGE_ASSETS = (
+    'assets/timeline/index.html',
+    'assets/timeline/timeline.css',
+    'assets/timeline/timeline.js',
+    'assets/workbench/index.html',
+    'assets/workbench/workbench.css',
+    'assets/workbench/workbench.js',
+)
+
+RUNTIME_SOURCES = {
+    'LICENSE.md': 'LICENSE',
+    'README.md': 'assets/templates/release-readme.md',
+    **{path + '.txt': path for path in PAGE_ASSETS},
+}
+RUNTIME_FILES = (*RUNTIME_SOURCES, *SHARED_FILES)
+
+# Maintenance, website and test files belong only in source exports.
 PUBLIC_FILES = (
+    *SHARED_FILES,
+    *PAGE_ASSETS,
     '.github/CODE_OF_CONDUCT.md',
     '.github/CONTRIBUTING.md',
     '.github/ISSUE_TEMPLATE/bug_report.md',
@@ -55,130 +155,75 @@ PUBLIC_FILES = (
     '.github/workflows/ci.yml',
     '.github/workflows/pages.yml',
     '.github/workflows/release.yml',
-    'LICENSE',
+
     'AGENTS.md',
-    'README.en.md',
+    'LICENSE',
     'README.md',
-    'SKILL.md',
-    'agents/openai.yaml',
-    'assets/templates/career-kb-template.md',
-    'assets/templates/project-template.md',
-    'assets/templates/resume-template.md',
-    'assets/templates/resume-en-template.md',
-    'assets/templates/match-report-template.md',
-    'assets/templates/interview-template.md',
-    'assets/templates/agent-entry-template.md',
+    'README.en.md',
+
+    'package.json',
+    'pnpm-lock.yaml',
+    'pnpm-workspace.yaml',
+
     'assets/templates/release-readme.md',
-    'assets/themes/palette.json',
+
     'docs/.vitepress/config.mts',
     'docs/example.md',
     'docs/examples.md',
+    'docs/guide/english-resume.md',
     'docs/guide/first-library.md',
-    'docs/guide/review-career.md',
-    'docs/guide/generate-webpage.md',
-    'docs/guide/workbench.md',
+    'docs/guide/generate-resume.md',
     'docs/guide/git-timeline.md',
     'docs/guide/import-resume.md',
+    'docs/guide/prepare-interview.md',
     'docs/guide/privacy.md',
     'docs/guide/project-cases.md',
-    'docs/guide/quick-start.md',
-    'docs/guide/troubleshooting.md',
-    'docs/guide/using-skill.md',
-    'docs/guide/upgrade-skill.md',
-    'docs/guide/generate-resume.md',
-    'docs/guide/career-development.md',
-    'docs/guide/english-resume.md',
-    'docs/guide/export-resume.md',
+    'docs/guide/review-career.md',
     'docs/guide/update-career.md',
-    'docs/guide/prepare-interview.md',
+    'docs/guide/upgrade-skill.md',
+    'docs/guide/using-skill.md',
     'docs/index.md',
     'docs/maintainers/behavior-testing.md',
     'docs/maintainers/documentation.md',
     'docs/maintainers/releasing.md',
+    'docs/reference/capabilities.md',
     'docs/reference/commands.md',
     'docs/reference/compatibility.md',
-    'docs/reference/data-model.md',
     'docs/reference/directories.md',
-    'docs/reference/capabilities.md',
-    'examples/career-demo/data/timeline.json',
+
     'examples/career-demo/references/attachments/demo-phases.png',
-    'examples/career-demo/references/attachments/demo-phases.md',
-    'examples/career-demo/references/attachments/demo-release.md',
-    'examples/career-demo/references/projects/sample-console.md',
-    'examples/career-demo/references/projects/sample-notebook.md',
-    'examples/career-demo/references/projects/sample-portal.md',
-    'examples/career-demo/references/sources/demo-resume.md',
-    'examples/resume-demo/match-report.md',
-    'examples/resume-demo/career.md',
-    'examples/resume-demo/request.md',
-    'examples/resume-demo/resume.zh-CN.md',
-    'examples/resume-demo/resume.en.md',
-    'examples/resume-demo/period-review.md',
-    'examples/resume-demo/jd-comparison.md',
-    'package.json',
-    'pnpm-lock.yaml',
-    'pnpm-workspace.yaml',
-    'references/career-workflow.md',
-    'references/fact-contract.md',
-    'references/resume-style.md',
-    'references/english-resume.md',
-    'references/profession-workflow.md',
-    'references/enhancements.md',
-    'references/resume-workflow.md',
-    'references/career-development.md',
-    'references/job-search.md',
-    'scripts/career_resume/build_career.py',
-    'scripts/career.py',
-    'scripts/career_resume/__init__.py',
+
     'tools/build_site.py',
-    'scripts/career_resume/build_timeline.py',
-    'scripts/career_resume/bundle.py',
-    'scripts/career_resume/career_data.py',
     'tools/check.py',
     'tools/check_public_index.py',
-    'scripts/career_resume/cli_support.py',
-    'scripts/career_resume/create_demo.py',
-    'scripts/career_resume/doctor.py',
-    'scripts/career_resume/export_resume.py',
-    'scripts/career_resume/export_share.py',
-    'scripts/career_resume/share_review.py',
-    'scripts/career_resume/resume_audit.py',
-    'scripts/career_resume/resume_versions.py',
-    'scripts/career_resume/file_io.py',
-    'scripts/career_resume/presentation.py',
-    'scripts/career_resume/import_git_activity.py',
-    'scripts/career_resume/init_profile.py',
-    'scripts/career_resume/install_skill.py',
-    'scripts/career_resume/package.py',
     'tools/release.py',
-    'scripts/career_resume/update_profile.py',
-    'scripts/career_resume/validate.py',
-    'scripts/career_resume/workbench_store.py',
-    'scripts/career_resume/serve_workbench.py',
-    'assets/workbench/index.html.txt',
-    'assets/workbench/workbench.js.txt',
-    'assets/workbench/workbench.css.txt',
-    'tests/scenarios.md',
+
     'tests/evals.json',
-    'tests/test_demo.py',
-    'tests/test_cli_feedback.py',
-    'tests/test_enhancements.py',
-    'tests/test_git_activity.py',
-    'tests/test_local_profile.py',
-    'tests/test_onboarding.py',
-    'tests/test_agent_install.py',
-    'tests/test_release.py',
-    'tests/test_resume_tools.py',
-    'tests/test_resume_audit.py',
-    'tests/test_career_cli.py',
-    'tests/test_resume_pdf.py',
-    'tests/test_international_resume.py',
-    'tests/test_profession_pages.py',
-    'tests/test_story_timeline.py',
-    'tests/test_written_career.py',
-    'tests/test_write_recovery.py',
-    'tests/test_workbench.py',
-    'tests/test_profession_examples.py',
+    'tests/scenarios.md',
+    'tests/resume/__init__.py',
+    'tests/resume/test_international_resume.py',
+    'tests/resume/test_resume_audit.py',
+    'tests/resume/test_resume_pdf.py',
+    'tests/resume/test_resume_tools.py',
+    'tests/runtime/__init__.py',
+    'tests/runtime/test_agent_install.py',
+    'tests/runtime/test_career_cli.py',
+    'tests/runtime/test_cli_feedback.py',
+    'tests/runtime/test_demo.py',
+    'tests/runtime/test_onboarding.py',
+    'tests/runtime/test_release.py',
+    'tests/web/__init__.py',
+    'tests/web/test_profession_examples.py',
+    'tests/web/test_profession_pages.py',
+    'tests/web/test_share.py',
+    'tests/web/test_story_timeline.py',
+    'tests/web/test_workbench.py',
+    'tests/workspace/__init__.py',
+    'tests/workspace/test_git_activity.py',
+    'tests/workspace/test_local_profile.py',
+    'tests/workspace/test_updates.py',
+    'tests/workspace/test_write_recovery.py',
+    'tests/workspace/test_written_career.py',
     *profession_public_files(),
 )
 
@@ -192,40 +237,16 @@ STARTER_FILES = (
 )
 
 
-# Runtime resources are selected from the controlled inventory, never a directory scan.
-# Repository maintenance files stay available to source exports and index checks only.
-RUNTIME_FILES = (
-    'LICENSE.md', 'README.md', 'SKILL.md', 'agents/openai.yaml',
-    'references/career-workflow.md', 'references/fact-contract.md', 'references/resume-style.md', 'references/english-resume.md', 'references/profession-workflow.md', 'references/enhancements.md', 'references/resume-workflow.md',
-    'scripts/career_resume/build_career.py', 'scripts/career_resume/build_timeline.py', 'scripts/career.py',
-    'scripts/career_resume/__init__.py',
-    'scripts/career_resume/bundle.py',
-    'scripts/career_resume/career_data.py', 'scripts/career_resume/create_demo.py', 'scripts/career_resume/doctor.py',
-    'scripts/career_resume/cli_support.py',
-    'scripts/career_resume/file_io.py',
-    'scripts/career_resume/presentation.py', 'assets/themes/palette.json',
-    'scripts/career_resume/export_resume.py', 'scripts/career_resume/resume_versions.py',
-    'scripts/career_resume/share_review.py', 'scripts/career_resume/resume_audit.py',
-    'references/career-development.md', 'references/job-search.md', 'docs/guide/career-development.md',
-    'scripts/career_resume/export_share.py', 'scripts/career_resume/import_git_activity.py', 'scripts/career_resume/init_profile.py',
-    'scripts/career_resume/install_skill.py', 'scripts/career_resume/package.py', 'scripts/career_resume/update_profile.py', 'scripts/career_resume/validate.py',
-    'scripts/career_resume/workbench_store.py', 'scripts/career_resume/serve_workbench.py',
-    'assets/workbench/index.html.txt', 'assets/workbench/workbench.js.txt', 'assets/workbench/workbench.css.txt',
-    # The multi-profession showcase is documentation/website material, not a
-    # runtime dependency; keeping it out preserves the SkillHub file budget.
-    # Keep operational instructions offline; the tutorial website stays in source.
-    'docs/guide/quick-start.md', 'docs/guide/generate-webpage.md', 'docs/guide/workbench.md',
-    'docs/guide/export-resume.md', 'docs/guide/troubleshooting.md', 'docs/reference/data-model.md',
-    *(rel for rel in PUBLIC_FILES if rel.startswith('examples/')
-      and not rel.endswith('.png') and not rel.startswith('examples/professions/')),
-    *(rel for rel in PUBLIC_FILES if rel.startswith('assets/templates/')
-      and rel != 'assets/templates/release-readme.md'),
-)
-
-
 def is_source_tree(root):
     """Recognize maintenance inputs without requiring them in an installed Skill."""
     return any((Path(root) / rel).exists() for rel in ('package.json', 'tools/check.py'))
+
+
+def page_asset(root, relative):
+    """Locate an explicitly registered template in source and installed layouts."""
+    if relative not in PAGE_ASSETS:
+        raise ValueError(f'Unknown page asset: {relative}')
+    return checked_file(root, relative if is_source_tree(root) else relative + '.txt')
 
 
 def runtime_entries(root):
@@ -233,14 +254,40 @@ def runtime_entries(root):
     source_tree = is_source_tree(root)
     entries = {}
     for rel in RUNTIME_FILES:
-        source = ({'README.md': 'assets/templates/release-readme.md', 'LICENSE.md': 'LICENSE'}.get(rel, rel)
-                  if source_tree else rel)
+        source = RUNTIME_SOURCES.get(rel, rel) if source_tree else rel
         entries[rel] = checked_file(root, source)
     for rel in STARTER_FILES:
         source = starter_source(rel, runtime=not source_tree)
         output = starter_source(rel, runtime=True)
         entries[output] = checked_file(root, source)
     return entries
+
+
+def entry_metadata(root):
+    """Read only the short name/version header, never a sibling's career files."""
+    path = Path(root) / 'SKILL.md'
+    if path.is_symlink() or not path.is_file():
+        return {}
+    with path.open('rb') as stream:
+        header = stream.read(4096).decode('utf-8-sig', errors='replace').splitlines()
+    if not header or header[0] != '---':
+        return {}
+    result = {}
+    for line in header[1:]:
+        if line == '---':
+            break
+        key, sep, value = line.partition(':')
+        if sep and key in ('name', 'version'):
+            result[key] = value.strip().strip('"\'')
+    return result
+
+
+def version_label(root):
+    declared = entry_metadata(root).get('version')
+    if declared:
+        return 'SKILL.md 版本 ' + validate_version(declared)
+    local = read_version(root)
+    return 'VERSION 上次本地打包 ' + local if local else '版本未知，未提供版本标记'
 
 
 def read_version(root):
@@ -317,7 +364,7 @@ def starter_source(relative, *, runtime=False):
 
 
 def personal_entries(root):
-    from career_resume.career_data import profile_root
+    from career_resume.workspace.data import profile_root
     entries = public_entries(root) if is_source_tree(root) else runtime_entries(root)
     profile = profile_root(root)
     for folder in ('references', 'data', 'showcase'):

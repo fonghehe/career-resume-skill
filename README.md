@@ -121,7 +121,16 @@
 
 ## 维护这个项目
 
-这一节供修改公共规则、工具或教程的人使用。完整源码中的 `references/` 是公共工作指南，`assets/` 是空模板及界面资源，`examples/` 是虚构教学材料，`docs/` 是教程，`scripts/` 和 `tools/` 是工具。[目录与运行流程](docs/reference/directories.md)有完整说明。
+按要修改的内容找文件。完整路径见[目录与运行流程](docs/reference/directories.md)。
+
+| 要修改的内容 | 从这里开始 |
+|---|---|
+| Agent 如何处理经历与简历 | [SKILL.md](SKILL.md) 和 `references/` |
+| 空档案、内容模板、配色 | `assets/starter/`、`assets/templates/`、`assets/themes/` |
+| 离线网页或本地工作台 | `assets/timeline/`、`assets/workbench/` |
+| 命令和处理逻辑 | [scripts/career.py](scripts/career.py) 分发命令，`scripts/career_resume/` 按功能分组 |
+| 使用教程和虚构案例 | `docs/`、`examples/` |
+| 测试、构建和发布 | `tests/`、`tools/` |
 
 ```sh
 python3 -B tools/check.py

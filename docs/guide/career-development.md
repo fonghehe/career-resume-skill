@@ -81,4 +81,4 @@ python3 scripts/career.py share --project P01 --check
 python3 scripts/career.py share --project P01 --check --sensitive '示例客户'
 ```
 
-以上路径和客户名需替换。相对路径按所选个人资料目录解析；`P01` 是已有案例编号，可让 Agent 查找。简历检查工具会查看依据报告、可解析的记录编号及来源是否存在，并查找正文占位文字；有待复核项时返回退出码 `1`。它不能代替逐句判断事实和职责。英文版本对比可用 `--language en`，完整参数见[命令参考](../reference/commands.md)。
+以上路径和客户名需替换。相对路径按所选个人资料目录解析；`P01` 是已有案例编号，可让 Agent 查找。简历检查工具会核对依据表中的事实编号、来源和状态，并查找正文占位文字。它会分别列出已核对、来源变化和需要人工核对的条数。有待复核项时返回退出码 `1`。它不能代替逐句判断事实和职责。英文版本对比可用 `--language en`，完整参数见[命令参考](../reference/commands.md)。

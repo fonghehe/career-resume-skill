@@ -20,13 +20,13 @@ import tempfile
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
-from career_resume.build_timeline import build as build_timeline
-from career_resume.build_career import build as build_career
+from career_resume.web.timeline import build as build_timeline
+from career_resume.workspace.build import build as build_career
 from career_resume.bundle import (PROFESSION_EXTRA_FILES, PROFESSION_FILES, PROFESSION_SLUGS,
                     checked_file)
 from career_resume.cli_support import fail
 from career_resume.file_io import atomic_write
-from career_resume.export_resume import export as export_resume
+from career_resume.resume.export import export as export_resume
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = 'examples/professions'
@@ -501,8 +501,9 @@ def build_examples(root=ROOT, output=None):
 
     # The generated copy lives under /demo/professions/, so repository-relative
     # documentation links must be rewritten instead of pointing outside the site.
+    guide = posixpath.relpath('docs/examples.md', EXAMPLES)
     readme = (root / EXAMPLES / 'README.md').read_text(encoding='utf-8').replace(
-        '(../../../docs/examples.md)', '(../../examples)')
+        f'({guide})', '(https://fonghehe.github.io/career-resume-skill/examples.html)')
     for filename, content in (('README.md', readme),
                               ('examples.json', json.dumps(data, ensure_ascii=False, indent=2) + '\n')):
         atomic_write(target / filename, content.encode('utf-8'))

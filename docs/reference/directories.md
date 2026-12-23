@@ -2,7 +2,15 @@
 
 下载或 clone 的目录名称可以自定，例如 `career-resume-skill/` 或 `my-career/`。Skill 名称保持 `career-resume-skill`；日常使用以你打开的完整工作副本为准。
 
-Release / 市场 ZIP 为运行布局，省略下图中的 `tools/`、`tests/`、`docs/maintainers/`、`docs/.vitepress/`、`.github/` 及其他仓库维护文件；根 README 为运行说明。脚本、模板、最小虚构演示及六份操作指南保留；完整教程留在文档站。`career.py init` 会在使用时生成工作副本 `.gitignore`。
+日常使用只要记住三个位置。
+
+| 想做什么 | 打开哪里 |
+|---|---|
+| 让 Agent 开始工作 | 根目录的 `SKILL.md` |
+| 补充经历、核对来源 | `local/references/career/README.md` |
+| 找到完整履历与简历 | `local/output/career/career.md` 和 `local/output/resumes/` |
+
+不需要自行创建这些文件。首次保存经历时，Agent 可以通过 `python3 scripts/career.py init` 创建缺少的空档案和忽略规则。
 
 ## 公共资源与私人工作区（源码布局）
 
@@ -16,6 +24,7 @@ Release / 市场 ZIP 为运行布局，省略下图中的 `tools/`、`tests/`、
 │   ├── starter/                空白私人资料模板，初始化时使用
 │   ├── templates/              履历、项目卡、简历与报告内容模板
 │   ├── themes/                 网页与简历共用配色
+│   ├── timeline/               离线网页的模板、样式与脚本
 │   └── workbench/              本地工作台界面资源
 ├── examples/
 │   ├── resume-demo/            虚构履历 → 简历与依据报告
@@ -23,9 +32,20 @@ Release / 市场 ZIP 为运行布局，省略下图中的 `tools/`、`tests/`、
 │   └── professions/            不同职业的完整虚构教学案例
 ├── scripts/
 │   ├── career.py               日常命令唯一入口，--help 查看子命令
-│   └── career_resume/          内部实现与公共资源打包清单
+│   └── career_resume/
+│       ├── workspace/          档案初始化、Git 采集、履历生成与校验
+│       ├── resume/             依据审查、版本比较、Word 和 PDF 导出
+│       ├── web/                离线网页生成、职业栏目与分享检查
+│       ├── workbench/          本地编辑服务、保存与撤回
+│       ├── runtime/            安装、自检、虚构演示与打包
+│       └── bundle.py           公共文件清单与运行包路径映射
 ├── tools/                      源码检查、发布打包和文档示例构建
-├── tests/                      工具测试与宿主行为验收场景
+├── tests/                      按功能查找工具测试
+│   ├── workspace/              资料维护和文件恢复
+│   ├── resume/                 正文、依据、版式与导出
+│   ├── web/                    网页、分享与工作台
+│   ├── runtime/                命令、安装、演示与发布
+│   └── scenarios.md、evals.json  智能体行为验收场景与虚构输入
 ├── docs/
 │   ├── guide/                  用户操作教程
 │   ├── reference/              目录、命令、数据和兼容说明
@@ -35,7 +55,9 @@ Release / 市场 ZIP 为运行布局，省略下图中的 `tools/`、`tests/`、
 └── local/                      当前使用者的资料与产物，Git 忽略
 ```
 
-根目录 `references/` 是公共规则；`local/references/` 是你的真实资料。`assets/starter/` 始终保持为空模板，`examples/professions/` 是明确标注虚构、可提交的公共示例，与私人资料无关。初始化会创建需要的文件，项目卡、附件和产物目录随实际使用出现，不必先建所有空文件夹。
+从市场安装或下载运行包时，只会看到日常需要的脚本、规则、模板、最小虚构演示和离线指南。`tools/`、`tests/`、文档站构建配置和完整职业示例留在源码仓库。运行包中的网页资源名会多一个 `.txt` 后缀，直接使用即可。
+
+根目录 `references/` 是公共规则，`local/references/` 是你的真实资料。`assets/starter/` 始终保持为空模板，`examples/professions/` 是明确标注虚构、可提交的公共示例，与私人资料无关。初始化会创建需要的文件，项目卡、附件和产物目录随实际使用出现，不必先建所有空文件夹。
 
 ## 日常关注这几个位置
 
@@ -102,6 +124,6 @@ local/
 
 新增职业不需要注册或新增脚本。任职、教育、资格、作品、研究和服务等记录按材料命名，案例与代码资料可选；网页模块通过 `presentation` 自由组织。`scripts/career.py` 是统一使用入口，其余 Python 文件是被调用的工具或共享模块。
 
-运行包只保留直接执行需要的离线指南，详细教程、站点开发和维护说明留在文档站。空模板只保留 `assets/starter/` 一份，`local/` 在首次初始化时创建。可重建产物和私人资料不随运行包分发。
+维护离线网页时，在 `assets/timeline/` 修改页面结构、样式或交互，由 `scripts/career_resume/web/timeline.py` 把三份资源和展示数据合成单个 HTML。维护工作台时，界面在 `assets/workbench/`，请求处理在 `scripts/career_resume/workbench/server.py`，保存与恢复在同目录的 `store.py`。
 
 目录调整后，原先的 `scripts/init_profile.py`、`scripts/export_resume.py` 等直接脚本命令改用 `python3 scripts/career.py init`、`python3 scripts/career.py export` 等子命令；不需要进入内部实现目录。维护者使用 `python3 tools/check.py` 检查源码、`python3 tools/release.py --skillhub` 生成市场包。旧版升级步骤见[保留资料更新](../guide/upgrade-skill.md)。

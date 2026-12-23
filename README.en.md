@@ -113,7 +113,9 @@ The [eight-background showcase](docs/examples.md) contains fictional teacher, de
 
 ## For project maintainers
 
-Public workflows live in `references/`, blank templates and interface resources in `assets/`, fictional examples in `examples/`, user guides in `docs/`, and tools in `scripts/` and `tools/`. Personal records stay under Git-ignored `local/`. See [directory details](docs/reference/directories.md) and [commands](docs/reference/commands.md).
+Start at [scripts/career.py](scripts/career.py) for commands. Under `scripts/career_resume/`, `workspace/` manages records, `resume/` handles review and export, `web/` builds offline pages and shares, `workbench/` runs the editor, and `runtime/` handles setup and packaging.
+
+The offline page and editor have separate resources in `assets/timeline/` and `assets/workbench/`. Public instructions live in `references/`, fictional examples in `examples/`, and user guides in `docs/`. Tests are grouped by feature in `tests/`. Repository checks and release tools live in `tools/`. Personal records stay under Git-ignored `local/`. See [directory details](docs/reference/directories.md) and [commands](docs/reference/commands.md).
 
 ```sh
 python3 -B tools/check.py

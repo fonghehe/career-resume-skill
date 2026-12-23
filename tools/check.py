@@ -10,8 +10,8 @@ import tempfile
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
-from career_resume.package import export
-from career_resume.validate import validate
+from career_resume.runtime.package import export
+from career_resume.workspace.validate import validate
 
 
 def check(root, *, local=False, index=False):

@@ -5,6 +5,14 @@ from pathlib import Path
 import sys
 
 
+PDF_HINTS = {
+    1101: '未找到转换器。可先导出 DOCX，或指定 --converter /实际路径/soffice。',
+    1102: '转换程序执行失败。用 doctor --pdf 检查环境，已有 Word 可在本地另存为 PDF。',
+    1103: '转换超时。关闭卡住的转换程序，先用 doctor --pdf 试转小样本。',
+    1104: '转换器输出不完整，未保存 PDF。请检查转换器及输出目录权限。',
+}
+
+
 class CliError(ValueError):
     """An operation error with a stable diagnostic code, separate from exit status."""
 
@@ -21,7 +29,10 @@ def fail(error):
     missing_public = any(str(message).lower().startswith('missing required file: ')
                          and not str(message).lower().startswith('missing required file: local/')
                          for message in messages)
-    if isinstance(error, PermissionError):
+    if isinstance(error, CliError) and error.code in PDF_HINTS:
+        code = error.code
+        hint = PDF_HINTS[code]
+    elif isinstance(error, PermissionError):
         code = 1001
         hint = '检查源文件读取权限与目标目录写入权限；共享或只读安装请先创建可写的私人工作副本。'
     elif isinstance(error, UnicodeError) or "codec can't decode" in lower:

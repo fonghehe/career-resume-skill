@@ -76,7 +76,7 @@ python3 scripts/career.py validate
 
 `init` 只补缺项并生成忽略规则；`build` 汇总已维护的记录，不自动理解新材料。`resume.en.md` 自动使用黑白国际版式，已有导出文件保留。只切换终端所在位置不会切换资料库；选择另一完整目录用命令前的 `--workspace /实际完整路径`。共享或只读安装可用 `init --new /新的私人目录` 创建空白完整副本，不自动搬运个人材料。
 
-排错可让 Agent 执行 `python3 scripts/career.py doctor --smoke`；它在临时空白副本自检，不读取当前私人正文。检查自己的资料用 `validate`，只能检查结构和引用，不能证明经历真实或排版正确。
+排错可让 Agent 执行 `python3 scripts/career.py doctor --smoke`；它在临时空白副本自检，不读取当前私人正文。要验证 PDF 转换时运行 `python3 scripts/career.py doctor --pdf` 试转临时虚构样本。检查自己的资料用 `validate`，只能检查结构和引用，不能证明经历真实或排版正确。
 
 安装到其他客户端可用 `career.py install --skills-dir /客户端技能父目录`，或用 `--output /新的导入包.zip` 导出。版本 ZIP 导出会询问完整版本号，自动化需明确传入 `--version X.Y.Z`。已有目标拒绝覆盖。
 

@@ -21,6 +21,7 @@ python3 scripts/career.py doctor --smoke
 |---|---|---|
 | `python3 scripts/career.py doctor` | 公共资源与运行环境 → 诊断 | 不读取个人正文；`--docs` 仅检查完整源码的文档环境 |
 | `python3 scripts/career.py workbench` | 当前资料库 → 本地编辑工作台，浏览器自动打开 | `--workspace` 选完整副本，`--demo` 用临时虚构资料，Ctrl+C 结束 |
+| `python3 scripts/career.py doctor --pdf` | 试转虚构中英文样本 | 可加 `--converter /实际路径/soffice`，单独试转不代表简历排版已检查 |
 | `python3 scripts/career.py doctor --smoke` | 临时空白运行副本 → 初始化、聚合、网页、演示与校验 | 不读取当前私人正文或覆盖已有产物；运行包可直接使用，不需 Git / Node |
 | `python3 scripts/career.py init --new ../my-career` | 公共资源 → 完整空资料副本 | 目标目录须不存在，源安装的个人资料不复制 |
 | `python3 scripts/career.py init` | 空模板 → 本地资料文件 | 只补缺失文件，不覆盖已填资料 |
@@ -38,11 +39,12 @@ python3 scripts/career.py doctor --smoke
 | `python3 scripts/career.py update --delta …` | 增量资料 → 合并预览 | 默认不写入；`--apply` 保存，确认字段冲突需本人处理 |
 | `python3 scripts/career.py audit --resume 简历.md` | 已保存正文及其依据报告 → 需复核列表 | 检查可解析的事实、状态、来源和占位符 |
 | `python3 scripts/career.py share --project P01 --check` | 分享预检 | 报告可识别的敏感信息和字段位置 |
+| `python3 scripts/career.py share --career E01 --section education --check` | 仅检查已选任职和整个职业模块 | 可单用、重复或与 `--project` 组合，去掉 `--check` 生成本地副本 |
 | `python3 scripts/career.py share --project P01` | 已选项目 → 离线分享 HTML | 默认隐藏来源、仓库标识和提交明细，不自动发布 |
 | `python3 scripts/career.py package` | 询问版本 → `local/dist/career-resume-skill-输入版本.zip` | 运行包白名单与空模板；自动化加 `--version X.Y.Z`；不含仓库维护文件或 Git 历史 |
 | `python3 scripts/career.py package --include-personal` | 选定资料 → `local/dist/career-resume-skill-personal.zip` | 敏感结构化备份；不含 private 附件、output 简历，不是完整目录备份 |
 
-`scripts/career_resume/bundle.py` 是内部文件清单模块，`scripts/career_resume/career_data.py` 提供共享统计与路径校验，一般不单独执行。完整的增量更新、撤回和分享约定保存在 `references/enhancements.md`，由智能体按需读取。源码中的 `tests/` 用于验证导出、初始化、Git 活动与虚构示例的关键行为，不随运行包分发。
+`scripts/career_resume/bundle.py` 是内部文件清单模块，`scripts/career_resume/workspace/data.py` 提供共享统计与路径校验，一般不单独执行。完整的增量更新、撤回和分享约定保存在 `references/enhancements.md`，由智能体按需读取。源码中的 `tests/` 用于验证导出、初始化、Git 活动与虚构示例的关键行为，不随运行包分发。
 
 ## 安装到智能体
 

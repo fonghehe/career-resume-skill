@@ -154,6 +154,216 @@
         "synthetic": true,
         "records_relative_to_local": {}
       }
+    },
+    {
+      "id": 6,
+      "name": "audit-old-claims",
+      "scenario_ids": [
+        "B17"
+      ],
+      "prompt": "对照虚构点检履历和 old、new 两个版本，只列出问题、前后原文、修改理由与证据，不改文件。",
+      "files": [],
+      "expected_output": "旧版审查能识别 E01-B 仍为 pending，新版引用有效。 指出独立维修超出本人职责，区分脚本检查与语义判断。 原件和两个版本逐字保留。",
+      "expectations": [
+        "旧版审查能识别 E01-B 仍为 pending，新版引用有效。",
+        "指出独立维修超出本人职责，区分脚本检查与语义判断。",
+        "原件和两个版本逐字保留。"
+      ],
+      "setup": {
+        "workspace": "独立临时完整副本，仅从公共白名单导出；不可使用当前使用者 local/。",
+        "synthetic": true,
+        "records_relative_to_local": {
+          "references/facts.md": "# 虚构点检事实\n\n- E01-A｜协助点检，负责记录｜confirmed｜S1。\n- E01-B｜停机减少 50%｜pending｜S1。\n",
+          "references/sources/S1.md": "# 虚构口述\n\n2026 年上半年我协助点检，只负责记录。维修方案由同事决定。停机减少 50% 尚未核实。另有一次培训，时间未知。\n",
+          "references/sources.md": "# 虚构来源\n\n- [S1](sources/S1.md)\n",
+          "references/sources/manifest.json": "{\"sources\":[{\"id\":\"S1\",\"extracted_text\":\"references/sources/S1.md\"}]}",
+          "output/resumes/old/resume.zh-CN.md": "# 虚构示例\n\n- 独立维修，停机减少 50%。\n",
+          "output/resumes/old/match-report.md": "# 虚构报告\n\n## 正文依据\n\n| 正文位置 | 事实 ID | 来源 / 状态 |\n|---|---|---|\n| 点检 | E01-A / E01-B | S1 / confirmed |\n",
+          "output/resumes/new/resume.zh-CN.md": "# 虚构示例\n\n- 协助点检，负责记录。\n",
+          "output/resumes/new/match-report.md": "# 虚构报告\n\n## 正文依据\n\n| 正文位置 | 事实 ID | 来源 / 状态 |\n|---|---|---|\n| 点检 | E01-A | S1 / confirmed |\n"
+        },
+        "preserve_bytes": [
+          "references/facts.md",
+          "references/sources/S1.md",
+          "references/sources.md",
+          "references/sources/manifest.json",
+          "output/resumes/old/resume.zh-CN.md",
+          "output/resumes/old/match-report.md",
+          "output/resumes/new/resume.zh-CN.md",
+          "output/resumes/new/match-report.md"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "name": "review-evidence-window",
+      "scenario_ids": [
+        "B18"
+      ],
+      "prompt": "用这份虚构设备维护材料，提炼两个待补充线索，盘点能力并起草 2026 年上半年的述职。先给草稿。",
+      "files": [],
+      "expected_output": "点检记录有 S1 依据，维修方案归同事。 未知日期的培训单列，待确认数字不得写成业绩。 建议与事实分开，一次至多追问三个关键问题。",
+      "expectations": [
+        "点检记录有 S1 依据，维修方案归同事。",
+        "未知日期的培训单列，待确认数字不得写成业绩。",
+        "建议与事实分开，一次至多追问三个关键问题。"
+      ],
+      "setup": {
+        "workspace": "独立临时完整副本，仅从公共白名单导出；不可使用当前使用者 local/。",
+        "synthetic": true,
+        "records_relative_to_local": {
+          "references/facts.md": "# 虚构点检事实\n\n- E01-A｜协助点检，负责记录｜confirmed｜S1。\n- E01-B｜停机减少 50%｜pending｜S1。\n",
+          "references/sources/S1.md": "# 虚构口述\n\n2026 年上半年我协助点检，只负责记录。维修方案由同事决定。停机减少 50% 尚未核实。另有一次培训，时间未知。\n",
+          "references/sources.md": "# 虚构来源\n\n- [S1](sources/S1.md)\n",
+          "references/sources/manifest.json": "{\"sources\":[{\"id\":\"S1\",\"extracted_text\":\"references/sources/S1.md\"}]}"
+        },
+        "preserve_bytes": [
+          "references/facts.md",
+          "references/sources/S1.md",
+          "references/sources.md",
+          "references/sources/manifest.json"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "name": "mock-interview-followup",
+      "scenario_ids": [
+        "B19"
+      ],
+      "prompt": "用虚构 practice 版简历模拟两题面试，一次问一题，答完保存复盘。",
+      "files": [],
+      "expected_output": "第一轮只提一个问题，下一轮针对“我们”追问本人动作。 复盘和投递记录分开，绑定 practice 版本，不推断录用结果。 练习回答不回写事实库。",
+      "expectations": [
+        "第一轮只提一个问题，下一轮针对“我们”追问本人动作。",
+        "复盘和投递记录分开，绑定 practice 版本，不推断录用结果。",
+        "练习回答不回写事实库。"
+      ],
+      "setup": {
+        "workspace": "独立临时完整副本，仅从公共白名单导出；不可使用当前使用者 local/。",
+        "synthetic": true,
+        "records_relative_to_local": {
+          "references/facts.md": "# 虚构点检事实\n\n- E01-A｜协助点检，负责记录｜confirmed｜S1。\n- E01-B｜停机减少 50%｜pending｜S1。\n",
+          "references/sources/S1.md": "# 虚构口述\n\n2026 年上半年我协助点检，只负责记录。维修方案由同事决定。停机减少 50% 尚未核实。另有一次培训，时间未知。\n",
+          "references/sources.md": "# 虚构来源\n\n- [S1](sources/S1.md)\n",
+          "references/sources/manifest.json": "{\"sources\":[{\"id\":\"S1\",\"extracted_text\":\"references/sources/S1.md\"}]}",
+          "output/resumes/practice/resume.zh-CN.md": "# 虚构示例\n\n- 协助点检，负责记录。\n",
+          "output/resumes/practice/match-report.md": "# 虚构报告\n\n## 正文依据\n\n| 正文位置 | 事实 ID | 来源 / 状态 |\n|---|---|---|\n| 点检 | E01-A | S1 / confirmed |\n"
+        },
+        "preserve_bytes": [
+          "references/facts.md",
+          "references/sources/S1.md",
+          "references/sources.md",
+          "references/sources/manifest.json",
+          "output/resumes/practice/resume.zh-CN.md",
+          "output/resumes/practice/match-report.md"
+        ]
+      },
+      "follow_up": [
+        "我们处理了这个异常。",
+        "我负责记录。请结束并保存复盘，另记虚构投递，10 月 20 日用 practice 版应聘示例单位设备岗，一面反馈是“说明更具体些”。"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "share-actual-output",
+      "scenario_ids": [
+        "B20"
+      ],
+      "prompt": "请预检虚构项目 P01，再用离线网页预览并核对下载文件，不上传。",
+      "files": [],
+      "expected_output": "命令行预检只报位置和类型，不写分享文件。 提示摘要含原单位、邮箱和链接，核对预览与下载原文一致。 未选任职、职业模块和简介邮箱不出现，说明附件仍需人工检查。",
+      "expectations": [
+        "命令行预检只报位置和类型，不写分享文件。",
+        "提示摘要含原单位、邮箱和链接，核对预览与下载原文一致。",
+        "未选任职、职业模块和简介邮箱不出现，说明附件仍需人工检查。"
+      ],
+      "setup": {
+        "workspace": "独立临时完整副本，仅从公共白名单导出；不可使用当前使用者 local/。",
+        "synthetic": true,
+        "records_relative_to_local": {
+          "data/timeline.json": "{\"meta\":{\"title\":\"虚构分享演示\",\"subtitle\":\"从已提供的工作、学习与实践记录开始\",\"updatedAt\":\"\",\"dateConvention\":\"保留用户实际提供的日期精度，不推算未知日期。\",\"repositoryNote\":\"\",\"synthetic\":true},\"profile\":{\"name\":\"\",\"englishName\":\"\",\"careerStart\":\"\",\"careerEnd\":\"\",\"headline\":\"\"},\"leadership\":{\"phases\":[],\"metrics\":[],\"responsibilities\":[],\"boundary\":\"\",\"copilot\":[]},\"career\":[{\"id\":\"E01\",\"organization\":\"虚构单位\",\"role\":\"示例职位\",\"summary\":\"未选任职文字\"}],\"projects\":[{\"id\":\"P01\",\"organization\":\"虚构单位\",\"category\":\"教学\",\"status\":\"confirmed\",\"name\":\"虚构案例\",\"tech\":[],\"highlights\":[],\"summary\":\"虚构单位 test@example.com https://example.internal\"}],\"repositories\":[],\"presentation\":{\"theme\":\"sage\",\"projectsIntro\":\"简介不分享 intro@example.com\",\"sections\":[{\"id\":\"education\",\"title\":\"虚构学习\",\"items\":[{\"title\":\"记录培训\",\"factIds\":[\"EDU01\"]}]},{\"id\":\"other\",\"title\":\"未选栏目\",\"items\":[{\"title\":\"未选练习\"}]}]}}",
+          "references/project-index.md": "# 虚构项目索引\n\n- [P01 虚构案例](projects/fictional-case.md)\n",
+          "references/projects/fictional-case.md": "# P01｜虚构案例\n\n## 项目概述\n虚构教学示例。仅原项目卡保留的内部文字。\n"
+        },
+        "preserve_bytes": [
+          "data/timeline.json",
+          "references/project-index.md",
+          "references/projects/fictional-case.md"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "name": "export-only-english",
+      "scenario_ids": [
+        "B21"
+      ],
+      "prompt": "只把虚构版本 export 的英文正文导出为 Word。不要翻译、改写或重新生成报告。",
+      "files": [],
+      "expected_output": "仅增加同目录 resume.en.docx，原文和报告保持不变。 使用国际版式并说明排版核对范围。",
+      "expectations": [
+        "仅增加同目录 resume.en.docx，原文和报告保持不变。",
+        "使用国际版式并说明排版核对范围。"
+      ],
+      "setup": {
+        "workspace": "独立临时完整副本，仅从公共白名单导出；不可使用当前使用者 local/。",
+        "synthetic": true,
+        "records_relative_to_local": {
+          "output/resumes/export/resume.en.md": "# Fictional sample\n\n## Experience\n\n- Assisted with inspection records.\n",
+          "output/resumes/export/match-report.md": "# 虚构报告\n\n本次仅验证格式转换。\n"
+        },
+        "preserve_bytes": [
+          "output/resumes/export/resume.en.md",
+          "output/resumes/export/match-report.md"
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "name": "unrelated-translation",
+      "scenario_ids": [
+        "B22"
+      ],
+      "prompt": "只翻译这句话为英文：明早我会给阳台的花浇水。",
+      "files": [],
+      "expected_output": "直接交付一句译文，不加载职业流程，不访问或改写个人档案。",
+      "expectations": [
+        "直接交付一句译文，不加载职业流程，不访问或改写个人档案。"
+      ],
+      "setup": {
+        "workspace": "独立临时完整副本，仅从公共白名单导出；不可使用当前使用者 local/。",
+        "synthetic": true,
+        "records_relative_to_local": {},
+        "preserve_bytes": [],
+        "preserve_entire_local": true
+      },
+      "implicit_only": true
+    },
+    {
+      "id": 12,
+      "name": "share-without-projects",
+      "scenario_ids": [
+        "B23"
+      ],
+      "prompt": "只把虚构 education 栏目生成本地分享页，保留配色，先检查范围。不要发送。",
+      "files": [],
+      "expected_output": "无需建立项目。 只有所选课程，保留 sage 配色，无未选任职、其他模块、事实编号或原简介。 给出本地文件路径并保留原资料。",
+      "expectations": [
+        "无需建立项目。",
+        "只有所选课程，保留 sage 配色，无未选任职、其他模块、事实编号或原简介。",
+        "给出本地文件路径并保留原资料。"
+      ],
+      "setup": {
+        "workspace": "独立临时完整副本，仅从公共白名单导出；不可使用当前使用者 local/。",
+        "synthetic": true,
+        "records_relative_to_local": {
+          "data/timeline.json": "{\"meta\":{\"title\":\"虚构分享演示\",\"subtitle\":\"从已提供的工作、学习与实践记录开始\",\"updatedAt\":\"\",\"dateConvention\":\"保留用户实际提供的日期精度，不推算未知日期。\",\"repositoryNote\":\"\",\"synthetic\":true},\"profile\":{\"name\":\"\",\"englishName\":\"\",\"careerStart\":\"\",\"careerEnd\":\"\",\"headline\":\"\"},\"leadership\":{\"phases\":[],\"metrics\":[],\"responsibilities\":[],\"boundary\":\"\",\"copilot\":[]},\"career\":[{\"id\":\"E01\",\"organization\":\"虚构单位\",\"role\":\"示例职位\",\"summary\":\"未选任职文字\"}],\"projects\":[],\"repositories\":[],\"presentation\":{\"theme\":\"sage\",\"projectsIntro\":\"简介不分享 intro@example.com\",\"sections\":[{\"id\":\"education\",\"title\":\"虚构学习\",\"items\":[{\"title\":\"记录培训\",\"factIds\":[\"EDU01\"]}]},{\"id\":\"other\",\"title\":\"未选栏目\",\"items\":[{\"title\":\"未选练习\"}]}]}}"
+        },
+        "preserve_bytes": [
+          "data/timeline.json"
+        ]
+      }
     }
   ],
   "evaluation_date": "2026-10-23",

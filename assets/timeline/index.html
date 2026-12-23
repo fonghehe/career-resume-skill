@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+    <meta name="description" content="带来源的职业经历、代表案例与专业作品">
+  <title>__PAGE_TITLE__</title>
+  <style>
+__TIMELINE_CSS__
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳至履历内容</a>
+  <main class="page" id="mainContent">
+    <header class="hero">
+      <div>
+        <p class="eyebrow" id="professionHeading">职业履历与实践记录</p>
+        <h1 id="title"></h1>
+        <p class="lead" id="subtitle"></p>
+      </div>
+      <div class="updated"><strong id="headline"></strong>资料更新：<span id="updatedAt"></span>__THEME_PICKER__</div>
+    </header>
+
+    <aside class="demo-notice" id="demoNotice" hidden>这是一份虚构演示：职业经历、作品和材料均为教学示例，不属于任何人的真实经历。</aside>
+
+    <aside class="demo-notice" id="emptyTimeline"__EMPTY_NOTICE__>
+      <strong>个人网页还没有任职或项目。</strong>
+      导入或补充履历后，请让智能体同步展示摘要并重新生成网页。
+      __LOCAL_DEMO_LINK__
+    </aside>
+
+    <section class="stats" id="stats" aria-label="概览统计"></section>
+
+    <div class="page-tools">
+    <nav class="section-nav" aria-label="页面章节">
+      <a href="#career"__CAREER_VISIBILITY__>__CAREER_TITLE__</a><a href="#projects"__PROJECTS_VISIBILITY__>__PROJECTS_TITLE__</a><a href="#repositories"__CODE_VISIBILITY__>代码活动</a>
+      __PROFESSION_NAV__
+      <button class="module-toggle" id="toggleModules" type="button">展开全部模块</button>
+    </nav>
+    <details class="global-filters" aria-label="整页筛选"><summary>筛选与分享</summary><div class="filter-toolbar">
+      <div class="filter-main">
+      <label>组织 <select class="control" id="companyFilter" aria-label="按组织筛选整页"><option value="">所有组织与独立项目</option></select></label>
+      <label>时间 <select class="control" id="yearFilter" aria-label="按年份筛选整页"><option value="">全部年份</option></select></label>
+      <button class="control" id="resetFilters" type="button">重置</button>
+      </div>
+      <span class="filter-note" id="scopeNote">公司、项目和代码记录同步筛选</span>
+      <details class="share-options"><summary>分享当前范围</summary><div class="share-controls">
+      <label class="filter-note"><input type="checkbox" id="shareProjects" checked>包含当前筛选的项目</label>
+      <div id="shareChoices" class="share-controls"></div>
+      <button class="control" id="downloadShare" type="button">检查当前范围并预览分享页</button>
+      <label class="filter-note"><input type="checkbox" id="shareCompanies">保留公司名称</label>
+      <label class="filter-note"><input type="checkbox" id="shareAttachments">包含已检查的项目附件</label>
+      <span class="filter-note">任职和职业模块需单独勾选。分享前请核对已选文字和附件。</span>
+      </div></details>
+    </div></details>
+    </div>
+
+    <section id="shareResult" hidden aria-live="polite">
+      <p id="shareReviewNote"></p>
+      <ul id="shareReviewFindings"></ul>
+      <a id="shareDownload" download="career-share.html">下载分享 HTML</a>
+      <details open><summary>预览分享内容</summary><iframe class="share-preview" id="sharePreview" title="分享内容预览" sandbox="allow-scripts"></iframe></details>
+    </section>
+
+    __PROFESSION_MODULES__
+
+    <details class="panel module" id="career"__CAREER_VISIBILITY__ open>
+      <summary class="module-summary"><h2>__CAREER_TITLE__</h2><span class="module-overview" id="careerModuleCount"></span></summary>
+      <div class="module-content">
+      <div class="section-head">
+        <div><p>按公司汇总任职，内部部门、职位和职级变化保留为阶段。</p></div>
+      </div>
+      <div class="career-list" id="careerList"></div>
+      </div>
+    </details>
+
+    <details class="panel module" id="projects"__PROJECTS_VISIBILITY__ open>
+      <summary class="module-summary"><h2>__PROJECTS_TITLE__</h2><span class="module-overview" id="projectsModuleCount"></span></summary>
+      <div class="module-content">
+      <div class="section-head">
+        <div><p>__PROJECTS_INTRO__</p></div>
+        <div class="legend">
+          <span class="pill" style="color:var(--green)"><i class="dot"></i>我已确认</span>
+          <span class="pill" style="color:var(--purple)"><i class="dot"></i>来自简历</span>
+          <span class="pill" style="color:var(--red)"><i class="dot"></i>独立项目</span>
+        </div>
+      </div>
+      <div class="filters">
+        <input class="control search" id="search" type="search" placeholder="搜索项目、案例、组织或方法" aria-label="搜索项目">
+        <select class="control" id="category" aria-label="按类别筛选"><option value="">全部类别</option></select>
+      </div>
+      <details class="timeline-details"><summary>查看案例时间线</summary><div class="timeline-shell" tabindex="0" role="region" aria-label="案例时间线，可横向滚动"><div class="timeline" id="projectTimeline"></div></div></details>
+      <div class="project-grid" id="projectGrid"></div>
+      </div>
+    </details>
+
+    <details class="panel module" id="repositories"__CODE_VISIBILITY__>
+      <summary class="module-summary"><h2>仓库与代码记录</h2><span class="module-overview" id="repositoriesModuleCount"></span></summary>
+      <div class="module-content">
+      <div class="section-head">
+        <div><p id="repositoryNote">按本人署名统计本地仓库活动，提交日期只表示代码活动。</p></div>
+        <div class="legend" id="repoLegend"></div>
+      </div>
+      <section class="svn-repositories" id="svnRepositories" hidden aria-labelledby="svnRepositoryTitle">
+        <h3 id="svnRepositoryTitle">SVN 工作副本</h3>
+        <p class="filter-note">只统计本地保存的节点最后修改信息，完整 SVN 提交次数未知；不计入 Git Commit。</p>
+        <div class="svn-grid" id="svnRepositoryCards"></div>
+      </section>
+      <div class="timeline-shell"><div class="timeline" id="repoTimeline"></div></div>
+      <div class="repo-table-wrap">
+        <table>
+          <thead><tr><th>仓库</th><th>次数</th><th>首次记录</th><th>最后记录</th><th>活动跨度</th></tr></thead>
+          <tbody id="repoTable"></tbody>
+        </table>
+      </div>
+      <details class="activity-details" id="activityDetails"><summary>每月活动与主要修改模块</summary><div id="activityCharts" class="activity-grid"></div><p class="filter-note" id="activityNote"></p></details>
+      <div id="gitHistory" hidden>
+        <details id="gitRecords"><summary id="gitRecordsSummary">查看本人提交记录</summary>
+        <div class="filters">
+          <select class="control" id="gitProject" aria-label="按项目查看代码足迹"><option value="">所有项目</option></select>
+          <select class="control" id="gitRepository" aria-label="按仓库查看代码足迹"><option value="">所有仓库</option></select>
+          <input class="control search" id="gitSearch" type="search" placeholder="搜索提交主题、项目或仓库" aria-label="搜索代码记录">
+        </div>
+        <p id="gitEventCount" class="meta"></p>
+        <ol class="git-events" id="gitEvents"></ol>
+        <button class="control" type="button" id="gitMore" hidden>加载更多提交</button>
+        </details>
+      </div>
+      </div>
+    </details>
+
+    <details class="panel scope-details"><summary>统计口径</summary><p class="meta">任职、职级、项目与提交分别记录，各类日期和数量保留来源。</p>
+      <div class="method">
+        <article><h3>项目时间</h3><p>采用用户确认或无冲突的简历支持时间。缺少时间的项目保留项目卡，但不进入横轴。</p></article>
+        <article__CODE_VISIBILITY__><h3>仓库活动</h3><p>首末提交仅表示仓库活动范围；不能据此推断任职时间、项目上线时间或个人贡献比例。同一提交可涉及多个项目，各项目计数不可相加当总贡献。</p></article>
+        <article><h3>职责与职级</h3><p>职级使用本人提供或简历记载的正式信息；技术负责职责不自动等于正式职称或晋升。</p></article>
+      </div>
+    </details>
+    <footer>由 career-resume-skill 的 data/timeline.json 生成 · 可离线打开 · 不加载外部资源</footer>
+  </main>
+
+  <div class="detail-modal" id="projectDetail" hidden aria-hidden="true">
+    <button class="modal-backdrop" type="button" data-close-detail aria-label="关闭项目详情"></button>
+    <aside class="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="modal-close" id="detailClose" type="button" data-close-detail aria-label="关闭">×</button>
+      <header class="detail-head">
+        <p class="eyebrow" id="detailId"></p>
+        <h2 id="detailTitle"></h2>
+        <p id="detailMeta"></p>
+      </header>
+      <div class="detail-body">
+        <div class="detail-main">
+      <section class="project-record" id="detailRecord" aria-label="项目记录"></section>
+      <section id="detailGit" hidden><h3>这个项目的代码足迹</h3><ol class="git-events" id="detailGitEvents"></ol><button class="control" type="button" id="detailGitMore">查看这个项目的全部记录</button></section>
+        </div>
+        <div class="detail-sidebar">
+      <section id="detailOverview" aria-label="项目阶段与统计"></section>
+      <section id="detailSources" aria-label="项目事实来源"></section>
+      <section class="attachments" id="detailAttachments" aria-label="项目附件"></section>
+      <details class="project-extra"><summary>技术与协作信息</summary><div class="capability-grid" id="detailCapabilities"></div></details>
+      <details class="markdown-panel project-extra">
+        <summary>查看保存的项目原文</summary>
+        <p class="markdown-path" id="detailPath"></p>
+        <pre class="markdown-source" id="detailMarkdown"></pre>
+      </details>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script id="timeline-data" type="application/json">__TIMELINE_DATA__</script>
+  <script id="fact-source-details" type="application/json">__SOURCE_DETAILS__</script>
+  <script id="project-details" type="application/json">__PROJECT_DETAILS__</script>
+  <script>
+__TIMELINE_JS__
+  </script>
+</body>
+</html>

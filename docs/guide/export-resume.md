@@ -63,11 +63,14 @@ python3 scripts/career.py export "正文.md" --format pdf --font-dir /实际中�
 
 只有文件名以 `.en.md` 结尾时才自动判断为英文版式；其他文件名默认中文版式，可显式指定 `--layout international`。英文默认 Letter，A4 地区加 `--page a4`。国际版式忽略主题色。相对输入与输出路径按 `--workspace` 指定的完整副本解析，默认使用命令入口所属副本。
 
-运行 `python3 scripts/career.py doctor` 可查看是否发现本地 PDF 转换器。没有转换器、转换失败或超时时会明确报错，不创建冒充成功的 PDF；`all` 转换失败时已生成且校验通过的 DOCX 会保留，错误信息给出其路径。不会自动安装软件。
+先用 `python3 scripts/career.py doctor --pdf` 试转一份临时中英文样本。自选安装位置可加 `--converter /实际路径/soffice`。普通 `doctor` 只查找程序，`--smoke` 检查基础工具。试转不读取私人简历，也不会安装软件。
+
+- 找不到转换器时，`--format all` 会在写入前停止。用户需要 Word 和 PDF 时，先单独运行 `export 正文路径 --format docx` 交付 Word，说明 PDF 未生成。
+- 已有 DOCX 且转换失败时，保留提示中列出的文件。修复环境后用 `export 已有文件.docx --format pdf` 继续。用户只要 PDF 时，不额外保存中间文件。
 
 ## 在工作台下载
 
-运行 `python3 scripts/career.py workbench`，进入「简历版本」，选择已保存的版本后下载 DOCX 或 PDF。当前草稿须先另存；下载针对选择的已保存版本。PDF 同样依赖本机 LibreOffice，英文版本自动使用国际版式，下载不会覆盖磁盘上的简历文件。
+运行 `python3 scripts/career.py workbench`，进入「简历版本」，选择已保存的版本，可以先点「试转 PDF」，再下载 Word 或 PDF。当前草稿须先另存；下载针对选择的已保存版本。PDF 同样依赖本机 LibreOffice，英文版本自动使用国际版式，下载不会覆盖磁盘上的简历文件。
 
 ## 检查什么才算完成
 

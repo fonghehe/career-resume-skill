@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
 from career_resume.bundle import read_version, select_version, validate_version
-from career_resume.package import (MAX_RUNTIME_BYTES, MAX_RUNTIME_FILES, archive_statistics, export)
+from career_resume.runtime.package import (MAX_RUNTIME_BYTES, MAX_RUNTIME_FILES, archive_statistics, export)
 from career_resume.cli_support import fail
 
 

@@ -83,6 +83,8 @@ pnpm package
 
 以输入 `1.1.0` 后生成的通用运行包为例，产物是 `local/dist/releases/1.1.0/career-resume-skill-1.1.0.zip` 与同目录 `SHA256SUMS`、`PACKAGE-INFO.json`。ZIP 顶层为 `career-resume-skill/`，不携带 `VERSION` 文件。包内保留日常运行脚本、规则、模板、最小虚构演示和七份操作指南；空档案在使用时从 starter 创建；不含 `.gitignore`、`AGENTS.md`、`.github/`、`tests/`、维护脚本、维护文档和 Node / VitePress 构建配置。`examples/professions/` 与 `tools/build_site.py` 只服务于源码仓库和文档站，不进入运行包，以保留 SkillHub 的文件数预算。根 README 使用精简运行说明。
 
+源码的 `assets/timeline/` 和 `assets/workbench/` 使用普通 HTML、CSS 和 JavaScript 文件。`scripts/career_resume/bundle.py` 在运行包中为这两组文件追加 `.txt`，例如 `timeline.js.txt`。运行时按清单取回原文，生成的离线网页仍是单个 HTML 文件。
+
 运行包将源码 `LICENSE` 原文导出为 `LICENSE.md`，将 `assets/starter/gitignore.template` 原文导出为 `assets/starter/gitignore.txt`；不再携带无扩展名许可或 `.template` 文件。只有使用者运行 `career.py init` 或创建私人工作副本时才生成 `.gitignore`，不覆盖已有规则。运行包里的 `career.py doctor` / `career.py validate` 按运行资源清单检查，不再要求源码维护文件。
 
 按 [SkillHub 当前官方网页上传器](https://skillhub.cn/tutorials)的要求，上传内容最多 200 个文件、合计不超过 10 MiB，不能依赖会被跳过的二进制附件。运行包仅使用本项目所需的 `.md`、`.txt`、`.py`、`.json`、`.yaml` / `.yml` 文本资源；打包前检查扩展名、文件数量和总大小。源码中的虚构 PNG 阶段示意图在运行包改用 `demo-phases.md` 文字附件，示例数据与演示脚本同步切换，避免上传器过滤图片后演示失效。源码与文档站继续使用原图片演示。
